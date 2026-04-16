@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Persianas 202 — Fábrica & Instalación Premium | Malvinas Argentinas, GBA</title>
+<meta name="description" content="Persianas de aluminio, cortinas roller blackout, sunscreen y automatizaciones WiFi. Fabricación e instalación sin obras en GBA. +54 11 6005-4323"/>
+<meta name="keywords" content="persianas aluminio, cajón exterior, cortinas roller, blackout, sunscreen, automatización wifi, Malvinas Argentinas, Buenos Aires"/>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#f8f9fb;}
+#root{min-height:100vh;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const LOGO_IMG = "assets/LOGO_IMG.png";
+const VID_HERO = "assets/vid_hero.mp4";
+const VID_SEC1 = "assets/vid_sec1.mp4";
+const VID_SEC2 = "assets/vid_sec2.mp4";
+const img_ext01 = "assets/img_ext01.jpg";
+const img_pvc = "assets/img_pvc.jpg";
+const img_barrio = "assets/img_barrio.jpg";
+const img_blackout = "assets/img_blackout.jpg";
+const img_suns = "assets/img_suns.jpg";
+const img_2927 = "assets/img_2927.jpg";
+const img_2819 = "assets/img_2819.jpg";
+const img_2979 = "assets/img_2979.jpg";
+const img_6875 = "assets/img_6875.jpg";
+const img_9891 = "assets/img_9891.jpg";
+const img_persinas = "assets/img_persinas.jpg";
+const img_comedor = "assets/img_comedor.jpg";
+const img_oficina = "assets/img_oficina.jpg";
+const img_rollers_bl = "assets/img_rollers_bl.jpg";
+const img_living_hero = "assets/img_living_hero.jpg";
+const img_ext_clean = "assets/img_ext_clean.jpg";
+const img_hero = "assets/img_hero.jpg";
+const IMGS = {
+  img_ext01, img_pvc, img_barrio, img_blackout, img_suns,
+  img_2927, img_2819, img_2979, img_6875, img_9891, img_persinas,
+  img_comedor, img_oficina, img_rollers_bl, img_living_hero, img_ext_clean, img_hero
+};
+// ═══════════════════════════════════════════════════════════
+//  PERSIANAS 202 — v5 DEFINITIVA (React, self-contained)
+//  Paleta: Blanco / Rojo / Azul · Montserrat + Poppins
+// ═══════════════════════════════════════════════════════════
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ── TOKENS ──────────────────────────────────────────────────
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+  /* PALETTE */
+  --R:#c0392b; --RL:#e74c3c; --RD:#96281b; --RBG:rgba(192,57,43,.08);
+  --B:#1a56db; --BL:#3b82f6; --BD:#0f3498; --BBG:rgba(26,86,219,.08);
+  --W:#ffffff; --WG:#f8f9fb; --WG2:#f0f2f5; --WG3:#e8eaee;
+  --T:#1a1a2e; --T2:#2d3748; --T3:#4a5568; --T4:#718096; --T5:#a0aec0;
+  --BORDER:#e2e8f0; --BORDER2:#cbd5e0;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 4px 16px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.12),0 8px 20px rgba(0,0,0,.08);
+  --shadow-xl:0 32px 80px rgba(0,0,0,.15),0 12px 30px rgba(0,0,0,.10);
+  --F1:'Montserrat',sans-serif;
+  --F2:'Poppins',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --r:10px; --rL:18px; --rXL:26px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:var(--F2);background:var(--W);color:var(--T);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;outline:none;}
+input,select,textarea{font-family:var(--F2);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--WG);}
+::-webkit-scrollbar-thumb{background:var(--R);border-radius:4px;}
+
+/* ── UTILS ── */
+.sr{opacity:0;transform:translateY(36px);transition:opacity .65s var(--ease),transform .65s var(--ease);}
+.sr.in{opacity:1;transform:none;}
+.sr-l{opacity:0;transform:translateX(-36px);transition:opacity .65s var(--ease),transform .65s var(--ease);}
+.sr-l.in{opacity:1;transform:none;}
+.sr-r{opacity:0;transform:translateX(36px);transition:opacity .65s var(--ease),transform .65s var(--ease);}
+.sr-r.in{opacity:1;transform:none;}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--R);margin-bottom:14px;}
+.sec-label::before{content:'';width:24px;height:2px;background:var(--R);}
+.sec-h{font-family:var(--F1);font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.5px;color:var(--T);}
+.sec-h span{color:var(--R);}
+.sec-h .blue{color:var(--B);}
+.sec-p{font-size:16px;color:var(--T3);line-height:1.8;max-width:540px;}
+.inner{max-width:1260px;margin:0 auto;padding:0 5%;}
+.sec{padding:90px 0;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--T);padding:9px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.tb-l,.tb-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.tbi{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.65);}
+.tbi a{color:rgba(255,255,255,.65);transition:color .2s;}.tbi a:hover{color:#fff;}
+.tbi svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
+
+/* ── NAVBAR ── */
+.navbar{position:sticky;top:0;z-index:999;height:68px;background:var(--W);border-bottom:1px solid var(--BORDER);transition:box-shadow .3s;}
+.navbar.sc{box-shadow:0 2px 20px rgba(0,0,0,.1);}
+.navbar-inner{max-width:1260px;margin:0 auto;padding:0 5%;height:100%;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-badge{width:42px;height:42px;background:var(--R);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--F1);font-size:14px;font-weight:900;color:#fff;letter-spacing:-1px;box-shadow:0 4px 12px rgba(192,57,43,.35);}
+.nav-logo-name{font-family:var(--F1);font-size:18px;font-weight:800;color:var(--T);letter-spacing:-.3px;}
+.nav-logo-sub{font-size:10px;color:var(--T4);letter-spacing:1px;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;list-style:none;gap:0;height:68px;align-items:stretch;}
+.nav-links>li{display:flex;align-items:stretch;position:relative;}
+.nav-links>li>a.nl,.nav-links>li>button.nl{display:flex;align-items:center;gap:5px;padding:0 16px;font-family:var(--F1);font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--T3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;}
+.nav-links>li>a.nl:hover,.nav-links>li>button.nl:hover,.nav-links>li.act>a.nl{color:var(--R);border-bottom-color:var(--R);}
+.dd-arr{font-size:8px;transition:transform .25s;}
+.nav-links>li:hover .dd-arr{transform:rotate(180deg);}
+.dropdown{position:absolute;top:calc(100% + 1px);left:0;min-width:260px;background:var(--W);border:1px solid var(--BORDER);border-top:3px solid var(--R);border-radius:0 0 var(--r) var(--r);padding:8px 0;box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(6px);transition:all .22s var(--ease);z-index:100;}
+.nav-links>li:hover .dropdown{opacity:1;visibility:visible;transform:none;}
+.dropdown button,.dropdown a.dda{display:flex;align-items:center;gap:10px;padding:11px 20px;width:100%;font-size:13px;font-weight:500;color:var(--T2);border-left:3px solid transparent;transition:all .18s;text-align:left;}
+.dropdown button:hover,.dropdown a.dda:hover{color:var(--R);background:var(--RBG);border-left-color:var(--R);padding-left:24px;}
+.nav-cta{display:flex!important;align-items:center!important;gap:8px!important;background:var(--R)!important;color:#fff!important;padding:0 22px!important;border-radius:8px!important;margin:14px 0 14px 12px!important;font-family:var(--F1)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.8px!important;text-transform:uppercase!important;border-bottom:none!important;transition:background .2s,transform .15s,box-shadow .2s!important;box-shadow:0 4px 14px rgba(192,57,43,.35)!important;}
+.nav-cta:hover{background:var(--RD)!important;transform:translateY(-1px)!important;box-shadow:0 8px 22px rgba(192,57,43,.45)!important;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.burger span{display:block;width:22px;height:2px;background:var(--T);border-radius:2px;transition:all .3s;}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mob-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);z-index:998;padding:24px 5%;overflow-y:auto;flex-direction:column;gap:4px;}
+.mob-menu.open{display:flex;}
+.mob-menu a,.mob-menu button{display:block;padding:13px 16px;font-family:var(--F1);font-size:15px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--T3);border-radius:8px;transition:all .2s;text-align:left;width:100%;}
+.mob-menu a:hover,.mob-menu button:hover{background:var(--RBG);color:var(--R);}
+.mob-sub{font-size:12px!important;padding:9px 28px!important;color:var(--T4)!important;}
+.mob-sub:hover{color:var(--R)!important;}
+.mob-wa{background:linear-gradient(135deg,#25D366,#128C7E)!important;color:#fff!important;border-radius:10px!important;margin-top:12px!important;justify-content:center!important;font-weight:700!important;}
+
+/* ── TICKER ── */
+.ticker{background:var(--R);padding:11px 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-block;animation:tick 30s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.ti{display:inline-block;font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.9);padding:0 22px;}
+.td{display:inline-block;width:4px;height:4px;background:rgba(255,255,255,.5);border-radius:50%;vertical-align:middle;}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#f8f9fb;}
+.hero-vid{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.hero-vid-fallback{position:absolute;inset:0;background-size:cover;background-position:center;}
+.hero-vid::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.65) 55%,rgba(255,255,255,.78) 100%);z-index:1;}
+.hero-grid-bg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(192,57,43,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(192,57,43,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 40%,transparent 80%);}
+.hero-content{position:relative;z-index:3;padding:0 6% 0;max-width:860px;padding-top:60px;}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);backdrop-filter:blur(8px);padding:7px 18px;border-radius:99px;font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--R);margin-bottom:24px;animation:hfadeUp .7s .1s both;}
+.pill-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;box-shadow:0 0 8px #4ade80;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
+.hero-h1{font-family:var(--F1);font-size:clamp(44px,8vw,100px);font-weight:900;line-height:.95;letter-spacing:-1px;text-transform:uppercase;color:var(--T);margin-bottom:24px;animation:hfadeUp .7s .3s both;}
+.hero-h1 .outline{color:transparent;-webkit-text-stroke:2px rgba(26,26,46,.25);}
+.hero-h1 .red{color:#ef4444;}
+.hero-h1 .blue{color:#60a5fa;}
+.hero-sub{font-size:clamp(15px,1.4vw,18px);color:var(--T3);line-height:1.8;max-width:540px;margin-bottom:36px;animation:hfadeUp .7s .5s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;animation:hfadeUp .7s .65s both;}
+.hero-stats{display:flex;gap:40px;padding-top:28px;border-top:1px solid var(--BORDER);flex-wrap:wrap;animation:hfadeUp .7s .8s both;}
+.hs-n{font-family:var(--F1);font-size:38px;font-weight:900;color:var(--T);line-height:1;}
+.hs-n span{font-size:22px;}
+.hs-l{font-size:11px;color:var(--T4);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--T5);font-size:10px;letter-spacing:3px;text-transform:uppercase;animation:bounce 2.5s ease-in-out infinite;}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--R),transparent);}
+/* ── PERSIANA ANIMATION ── */
+.persiana-anim{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.p-lama{position:absolute;left:0;right:0;height:4.5%;background:linear-gradient(to bottom,rgba(220,220,220,.18) 0%,rgba(180,180,180,.12) 40%,rgba(160,160,160,.15) 100%);border-bottom:1px solid rgba(150,150,150,.1);transform:scaleY(0);transform-origin:top;animation:lamaDown .06s linear forwards;}
+.p-lama:nth-child(1){top:0%;animation-delay:.1s}
+.p-lama:nth-child(2){top:4.5%;animation-delay:.18s}
+.p-lama:nth-child(3){top:9%;animation-delay:.26s}
+.p-lama:nth-child(4){top:13.5%;animation-delay:.34s}
+.p-lama:nth-child(5){top:18%;animation-delay:.42s}
+.p-lama:nth-child(6){top:22.5%;animation-delay:.50s}
+.p-lama:nth-child(7){top:27%;animation-delay:.58s}
+.p-lama:nth-child(8){top:31.5%;animation-delay:.66s}
+.p-lama:nth-child(9){top:36%;animation-delay:.74s}
+.p-lama:nth-child(10){top:40.5%;animation-delay:.82s}
+.p-lama:nth-child(11){top:45%;animation-delay:.90s}
+.p-lama:nth-child(12){top:49.5%;animation-delay:.98s}
+.p-lama:nth-child(13){top:54%;animation-delay:1.06s}
+.p-lama:nth-child(14){top:58.5%;animation-delay:1.14s}
+.p-lama:nth-child(15){top:63%;animation-delay:1.22s}
+.p-lama:nth-child(16){top:67.5%;animation-delay:1.30s}
+.p-lama:nth-child(17){top:72%;animation-delay:1.38s}
+.p-lama:nth-child(18){top:76.5%;animation-delay:1.46s}
+.p-lama:nth-child(19){top:81%;animation-delay:1.54s}
+.p-lama:nth-child(20){top:85.5%;animation-delay:1.62s}
+.p-lama:nth-child(21){top:90%;animation-delay:1.70s}
+.p-lama:nth-child(22){top:94.5%;animation-delay:1.78s}
+@keyframes lamaDown{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+@keyframes hfadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:var(--r);font-family:var(--F1);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all .22s var(--ease);cursor:pointer;white-space:nowrap;}
+.btn-red{background:var(--R);color:#fff;box-shadow:0 4px 16px rgba(192,57,43,.38);}
+.btn-red:hover{background:var(--RD);transform:translateY(-2px);box-shadow:0 10px 28px rgba(192,57,43,.5);}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 4px 16px rgba(37,211,102,.32);}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.44);}
+.btn-outline{background:transparent;color:var(--R);border:2px solid var(--R);}
+.btn-outline:hover{background:var(--R);color:#fff;transform:translateY(-2px);}
+.btn-blue{background:var(--B);color:#fff;box-shadow:0 4px 16px rgba(26,86,219,.32);}
+.btn-blue:hover{background:var(--BD);transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,86,219,.44);}
+.btn-ghost{background:rgba(26,26,46,.07);color:var(--T);border:1px solid rgba(26,26,46,.2);backdrop-filter:blur(8px);}
+.btn-ghost:hover{background:rgba(26,26,46,.12);transform:translateY(-2px);}
+.btn-white{background:#fff;color:var(--R);box-shadow:var(--shadow);}
+.btn-white:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+
+/* ═══════════════════════════════════════
+   PRODUCTOS HOME
+═══════════════════════════════════════ */
+.prods-sec{background:var(--WG);}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pc{background:var(--W);border:1px solid var(--BORDER);border-radius:var(--rL);overflow:hidden;cursor:pointer;transition:all .35s var(--ease);position:relative;}
+.pc:hover{transform:translateY(-12px) scale(1.01);box-shadow:var(--shadow-xl);border-color:var(--R);}
+.pc::after{content:'';position:absolute;inset:0;border-radius:var(--rL);box-shadow:inset 0 0 0 2px var(--R);opacity:0;transition:opacity .3s;}
+.pc:hover::after{opacity:1;}
+/* 3D tilt via JS data attrs */
+.pc-img{height:230px;position:relative;overflow:hidden;}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease);}
+.pc:hover .pc-img img{transform:scale(1.09);}
+.pc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,46,.7) 0%,transparent 60%);}
+/* persiana reveal strips */
+.pc-strips{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none;z-index:2;}
+.pc-strip{flex:1;background:var(--WG);transform-origin:top;transition:transform .5s var(--ease);}
+.pc:hover .pc-strip{transform:scaleY(0);}
+.pc-strip:nth-child(2){transition-delay:.04s}.pc-strip:nth-child(3){transition-delay:.08s}.pc-strip:nth-child(4){transition-delay:.12s}.pc-strip:nth-child(5){transition-delay:.16s}.pc-strip:nth-child(6){transition-delay:.20s}.pc-strip:nth-child(7){transition-delay:.24s}.pc-strip:nth-child(8){transition-delay:.28s}
+.pc-badge{position:absolute;top:14px;left:14px;z-index:4;font-family:var(--F1);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 13px;border-radius:99px;background:var(--R);color:#fff;box-shadow:0 2px 10px rgba(192,57,43,.4);}
+.pc-badge.blue{background:var(--B);box-shadow:0 2px 10px rgba(26,86,219,.35);}
+.pc-badge.dark{background:var(--T);box-shadow:0 2px 10px rgba(0,0,0,.3);}
+.pc-body{padding:24px 26px;}
+.pc-title{font-family:var(--F1);font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--T);margin-bottom:7px;}
+.pc-desc{font-size:13.5px;color:var(--T3);line-height:1.65;margin-bottom:16px;}
+.pc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.chip{background:var(--RBG);border:1px solid rgba(192,57,43,.2);color:var(--R);font-family:var(--F1);font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 11px;border-radius:99px;}
+.chip.blue{background:var(--BBG);border-color:rgba(26,86,219,.2);color:var(--B);}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--BORDER);}
+.pc-cta-txt{font-family:var(--F1);font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--R);transition:color .2s;}
+.pc:hover .pc-cta-txt{color:var(--RD);}
+.pc-arr{width:34px;height:34px;background:var(--RBG);border:1px solid rgba(192,57,43,.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--R);transition:all .25s var(--spring);}
+.pc:hover .pc-arr{background:var(--R);color:#fff;transform:translate(3px,-3px);}
+
+/* ═══════════════════════════════════════
+   NOSOTROS
+═══════════════════════════════════════ */
+.nos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.nos-img-side{position:relative;}
+.nos-img-main{border-radius:var(--rXL);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-xl);}
+.nos-img-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);}
+.nos-img-main:hover img{transform:scale(1.04);}
+.nos-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,46,.5) 0%,transparent 60%);}
+.nos-stat-card{position:absolute;bottom:-24px;right:-28px;background:var(--W);border-radius:var(--rL);padding:20px 26px;box-shadow:var(--shadow-xl);border-left:4px solid var(--R);animation:fl 4s ease-in-out infinite;}
+@keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.nos-stat-num{font-family:var(--F1);font-size:36px;font-weight:900;color:var(--R);line-height:1;}
+.nos-stat-lbl{font-size:12px;color:var(--T4);margin-top:3px;text-transform:uppercase;letter-spacing:1px;}
+.nos-stat-card2{position:absolute;top:-20px;left:-24px;background:var(--R);border-radius:var(--r);padding:16px 20px;box-shadow:0 12px 36px rgba(192,57,43,.35);animation:fl2 3.5s ease-in-out .5s infinite;}
+@keyframes fl2{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.nos-sc2-n{font-family:var(--F1);font-size:28px;font-weight:900;color:#fff;line-height:1;}
+.nos-sc2-l{font-size:11px;color:rgba(255,255,255,.75);margin-top:3px;text-transform:uppercase;letter-spacing:1px;}
+.nos-lead{font-size:16.5px;color:var(--T2);line-height:1.85;margin-bottom:36px;}
+.nos-feats{display:flex;flex-direction:column;gap:12px;}
+.nfeat{display:flex;gap:15px;align-items:flex-start;background:var(--WG);border:1px solid var(--BORDER);border-radius:var(--r);padding:18px 20px;transition:all .3s var(--ease);}
+.nfeat:hover{border-color:var(--R);background:var(--RBG);transform:translateX(6px);}
+.nfeat-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.fi-r{background:rgba(192,57,43,.12);}.fi-b{background:rgba(26,86,219,.1);}.fi-g{background:rgba(22,163,74,.1);}.fi-y{background:rgba(245,158,11,.1);}
+.nfeat-t{font-family:var(--F1);font-size:13.5px;font-weight:700;color:var(--T);margin-bottom:3px;}
+.nfeat-d{font-size:13px;color:var(--T3);line-height:1.6;}
+
+/* ═══════════════════════════════════════
+   GALERÍA
+═══════════════════════════════════════ */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.g-item{border-radius:var(--r);overflow:hidden;position:relative;cursor:zoom-in;transition:transform .32s var(--ease),box-shadow .32s;}
+.g-item:hover{transform:scale(1.03);box-shadow:var(--shadow-xl);}
+.g-item.tall{grid-row:span 2;}
+.g-item.wide{grid-column:span 2;}
+.g-img{width:100%;height:100%;min-height:200px;object-fit:cover;display:block;transition:transform .5s var(--ease);}
+.g-item:hover .g-img{transform:scale(1.07);}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,46,.8) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;}
+.g-item:hover .g-overlay{opacity:1;}
+.g-label{font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:3px;}
+.g-title{font-family:var(--F1);font-size:14px;font-weight:800;color:#fff;}
+
+/* ═══════════════════════════════════════
+   WHY US
+═══════════════════════════════════════ */
+.why-sec{background:var(--T);padding:90px 0;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--rL);padding:34px 26px;text-align:center;transition:all .3s var(--ease);}
+.why-card:hover{background:var(--R);border-color:var(--R);transform:translateY(-10px);box-shadow:0 24px 60px rgba(192,57,43,.35);}
+.why-ico{font-size:40px;margin-bottom:16px;display:block;}
+.why-title{font-family:var(--F1);font-size:15px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.why-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;transition:color .3s;}
+.why-card:hover .why-desc{color:rgba(255,255,255,.85);}
+
+/* ═══════════════════════════════════════
+   CONTACTO
+═══════════════════════════════════════ */
+.ct-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start;}
+.ct-form-card{background:var(--W);border:1px solid var(--BORDER);border-radius:var(--rXL);overflow:hidden;box-shadow:var(--shadow-lg);}
+.ct-form-header{background:var(--R);padding:28px 36px;}
+.ct-form-header h3{font-family:var(--F1);font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;}
+.ct-form-header p{font-size:13px;color:rgba(255,255,255,.75);}
+.ct-form-body{padding:32px 36px;}
+.fl{display:block;font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--T3);margin-bottom:8px;}
+.fi{width:100%;background:var(--WG);border:1.5px solid var(--BORDER);border-radius:9px;padding:12px 16px;color:var(--T);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;margin-bottom:18px;}
+.fi::placeholder{color:var(--T5);}
+.fi:focus{border-color:var(--R);box-shadow:0 0 0 3px rgba(192,57,43,.12);background:var(--W);}
+textarea.fi{resize:vertical;min-height:110px;}
+select.fi option{background:var(--W);color:var(--T);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fok{display:none;margin-top:14px;padding:14px 18px;background:rgba(22,163,74,.1);border:1.5px solid rgba(22,163,74,.35);border-radius:9px;color:#166534;font-weight:500;font-size:13px;}
+.ct-info{padding-top:8px;}
+.ct-info-title{font-family:var(--F1);font-size:clamp(24px,3.5vw,40px);font-weight:800;letter-spacing:-.5px;line-height:1.12;color:var(--T);margin-bottom:12px;}
+.ct-info-title span{color:var(--R);}
+.ct-info-sub{font-size:15px;color:var(--T3);line-height:1.8;margin-bottom:32px;}
+.ct-btns{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.ctbtn{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--r);border:1.5px solid;transition:all .25s var(--ease);text-decoration:none;}
+.ctbtn.wa{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.06);}
+.ctbtn.wa:hover{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.7);transform:translateX(6px);}
+.ctbtn.ml{border-color:var(--BORDER);background:var(--WG);}
+.ctbtn.ml:hover{background:var(--BBG);border-color:rgba(26,86,219,.4);transform:translateX(6px);}
+.ctbtn.ig{border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.06);}
+.ctbtn.ig:hover{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.6);transform:translateX(6px);}
+.ctico{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-wa{background:rgba(37,211,102,.15);}.ci-ml{background:var(--BBG);}.ci-ig{background:rgba(168,85,247,.12);}
+.ctbtn strong{display:block;font-size:14px;font-weight:600;color:var(--T);}
+.ctbtn span{font-size:12px;color:var(--T4);}
+.hor-card{background:var(--WG);border:1px solid var(--BORDER);border-radius:var(--r);padding:22px 24px;}
+.hor-t{font-family:var(--F1);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--T4);margin-bottom:14px;}
+.hor-r{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid var(--BORDER);}
+.hor-r:last-child{border-bottom:none;}
+.hor-d{color:var(--T3);}.hor-h{font-weight:600;color:var(--T);}.hor-h.g{color:#16a34a;}
+/* MAP */
+.map-wrap{border-radius:var(--rL);overflow:hidden;border:1px solid var(--BORDER);height:320px;box-shadow:var(--shadow);}
+.map-wrap iframe{width:100%;height:100%;border:none;display:block;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{background:var(--T);padding:70px 0 32px;}
+.ft-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:52px;margin-bottom:48px;}
+.ft-brand p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.8;margin-top:14px;max-width:270px;}
+.ft-soc{display:flex;gap:10px;margin-top:22px;}
+.fsb{width:38px;height:38px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .2s;text-decoration:none;font-size:18px;}
+.fsb:hover{background:var(--R);border-color:var(--R);transform:translateY(-2px);}
+.ft-col h4{font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:18px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.08);}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ft-col ul li a,.ft-col ul li button{font-size:13.5px;color:rgba(255,255,255,.5);transition:color .2s;display:flex;align-items:center;gap:7px;text-align:left;}
+.ft-col ul li a:hover,.ft-col ul li button:hover{color:var(--RL);}
+.ft-col ul li a::before,.ft-col ul li button::before{content:'›';color:var(--R);}
+.ft-bottom{padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ft-copy{font-size:12px;color:rgba(255,255,255,.25);}
+.ft-legal{font-size:11px;color:rgba(255,255,255,.18);max-width:380px;line-height:1.6;}
+
+/* ── FLOATING WA ── */
+.fwa{position:fixed;bottom:26px;right:26px;z-index:9999;width:60px;height:60px;background:linear-gradient(135deg,#25D366,#128C7E);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 24px rgba(37,211,102,.45);transition:all .25s var(--spring);}
+.fwa:hover{transform:scale(1.13);box-shadow:0 12px 40px rgba(37,211,102,.6);}
+.fwa svg{width:28px;height:28px;fill:#fff;}
+.fwa-tip{position:absolute;right:70px;background:var(--T);color:#fff;font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;}
+.fwa-tip::after{content:'';position:absolute;top:50%;right:-5px;transform:translateY(-50%);border:5px solid transparent;border-left-color:var(--T);border-right-width:0;}
+.fwa:hover .fwa-tip{opacity:1;}
+
+/* ═══════════════════════════════════════
+   PRODUCT PAGE
+═══════════════════════════════════════ */
+.breadcrumb{background:var(--WG);border-bottom:1px solid var(--BORDER);padding:13px 5%;display:flex;align-items:center;gap:8px;font-family:var(--F1);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--T4);}
+.breadcrumb button{color:var(--T4);transition:color .2s;}.breadcrumb button:hover{color:var(--R);}
+.bc-sep{color:var(--T5);}
+
+.ph{position:relative;min-height:72vh;display:flex;align-items:flex-end;overflow:hidden;padding:0 6% 80px;}
+.ph-img{position:absolute;inset:0;}
+.ph-img img{width:100%;height:100%;object-fit:cover;}
+.ph-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,46,.92) 0%,rgba(26,26,46,.35) 65%,rgba(26,26,46,.1) 100%);}
+.ph-img::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(192,57,43,.3),transparent 60%);}
+.ph-content{position:relative;z-index:2;max-width:780px;}
+.ph-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--F1);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fca5a5;background:rgba(192,57,43,.2);border:1px solid rgba(231,76,60,.35);padding:6px 16px;border-radius:99px;margin-bottom:18px;}
+.ph-h1{font-family:var(--F1);font-size:clamp(38px,6vw,80px);font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:.95;color:#fff;margin-bottom:18px;}
+.ph-h1 span{color:#f87171;}
+.ph-sub{font-size:16px;color:rgba(255,255,255,.65);line-height:1.75;max-width:540px;margin-bottom:32px;}
+.ph-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+.pd-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:70px;align-items:start;}
+.pd-lead{font-size:17px;color:var(--T);line-height:1.85;margin-bottom:26px;font-weight:500;}
+.pd-body{font-size:15px;color:var(--T3);line-height:1.8;margin-bottom:30px;}
+.pd-apps{display:flex;flex-direction:column;gap:9px;}
+.pd-app{display:flex;align-items:center;gap:12px;padding:13px 18px;background:var(--WG);border:1.5px solid var(--BORDER);border-radius:var(--r);font-size:14px;color:var(--T2);transition:all .22s;}
+.pd-app:hover{border-color:var(--R);background:var(--RBG);}
+.pd-app::before{content:'✓';color:var(--R);font-weight:800;flex-shrink:0;}
+.ben-side-title{font-family:var(--F1);font-size:18px;font-weight:800;color:var(--T);margin-bottom:18px;}
+.bens{display:flex;flex-direction:column;gap:13px;}
+.ben-c{display:flex;gap:14px;align-items:flex-start;background:var(--W);border:1.5px solid var(--BORDER);border-radius:var(--r);padding:18px;transition:all .28s;box-shadow:var(--shadow-sm);}
+.ben-c:hover{border-color:var(--R);transform:translateX(5px);box-shadow:var(--shadow);}
+.ben-ico2{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:var(--R);box-shadow:0 4px 12px rgba(192,57,43,.28);}
+.ben-t{font-family:var(--F1);font-size:13.5px;font-weight:700;color:var(--T);margin-bottom:3px;}
+.ben-d{font-size:12.5px;color:var(--T3);line-height:1.6;}
+
+/* CAROUSEL */
+.car-wrap{position:relative;border-radius:var(--rL);overflow:hidden;background:var(--WG);box-shadow:var(--shadow-lg);}
+.car-track{display:flex;transition:transform .48s var(--ease);}
+.car-slide{min-width:100%;position:relative;}
+.car-slide img{width:100%;height:400px;object-fit:cover;display:block;}
+.car-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(26,26,46,.85),transparent);padding:24px 22px 18px;font-family:var(--F1);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.9);}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.92);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;color:var(--T);z-index:2;box-shadow:var(--shadow);}
+.car-btn:hover{background:var(--R);color:#fff;transform:translateY(-50%) scale(1.08);}
+.car-prev{left:14px;}.car-next{right:14px;}
+.car-dots{display:flex;gap:7px;justify-content:center;margin-top:14px;}
+.car-dot{width:8px;height:8px;border-radius:50%;background:var(--WG3);transition:all .2s;cursor:pointer;border:1.5px solid var(--BORDER);}
+.car-dot.active{background:var(--R);border-color:var(--R);width:22px;border-radius:4px;}
+.car-thumbs{display:flex;gap:9px;margin-top:12px;overflow-x:auto;padding-bottom:4px;}
+.car-thumb{width:76px;height:56px;border-radius:8px;overflow:hidden;cursor:pointer;border:2.5px solid transparent;transition:border-color .2s;flex-shrink:0;}
+.car-thumb.active{border-color:var(--R);}
+.car-thumb img{width:100%;height:100%;object-fit:cover;}
+
+/* SPECS */
+.specs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.spec-card{background:var(--W);border:1.5px solid var(--BORDER);border-radius:var(--r);padding:22px 20px;transition:all .28s;box-shadow:var(--shadow-sm);}
+.spec-card:hover{border-color:var(--R);transform:translateY(-4px);box-shadow:var(--shadow);}
+.spec-ico{font-size:26px;margin-bottom:10px;}
+.spec-t{font-family:var(--F1);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--T4);margin-bottom:4px;}
+.spec-v{font-family:var(--F1);font-size:17px;font-weight:800;color:var(--T);}
+
+/* COLORS */
+.colors-row{display:flex;gap:16px;flex-wrap:wrap;}
+.cswatch{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;}
+.cs-c{width:50px;height:50px;border-radius:50%;border:2.5px solid transparent;transition:all .22s;box-shadow:var(--shadow-sm);}
+.cs-c:hover,.cs-c.sel{border-color:var(--R);transform:scale(1.12);box-shadow:0 4px 14px rgba(192,57,43,.3);}
+.cs-l{font-size:10.5px;color:var(--T4);letter-spacing:.5px;font-weight:500;}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--W);border:1.5px solid var(--BORDER);border-radius:var(--r);overflow:hidden;transition:border-color .2s;box-shadow:var(--shadow-sm);}
+.faq-item.open{border-color:var(--R);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;font-family:var(--F1);font-size:14px;font-weight:700;letter-spacing:.2px;transition:color .2s;color:var(--T);gap:12px;}
+.faq-item.open .faq-q{color:var(--R);}
+.faq-ico{width:26px;height:26px;border-radius:50%;background:var(--RBG);border:1.5px solid rgba(192,57,43,.25);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-ico{transform:rotate(45deg);background:var(--R);border-color:var(--R);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s var(--ease),padding .28s;}
+.faq-item.open .faq-a{max-height:280px;padding:0 22px 18px;}
+.faq-a-in{font-size:14px;color:var(--T3);line-height:1.75;border-top:1px solid var(--BORDER);padding-top:14px;}
+
+/* ═══════════════════════════════════════
+   COTIZADOR
+═══════════════════════════════════════ */
+.quoter-sec{background:var(--WG);padding:80px 0;}
+.q-wrap{background:var(--W);border:1.5px solid var(--BORDER);border-radius:var(--rXL);overflow:hidden;box-shadow:var(--shadow-xl);}
+.q-steps{display:flex;background:var(--T);}
+.q-tab{flex:1;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;border-right:1px solid rgba(255,255,255,.08);cursor:pointer;transition:all .22s;position:relative;}
+.q-tab:last-child{border-right:none;}
+.q-tab-num{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:var(--F1);font-size:13px;font-weight:700;color:rgba(255,255,255,.5);transition:all .22s;}
+.q-tab.active .q-tab-num{background:var(--R);border-color:var(--R);color:#fff;box-shadow:0 4px 14px rgba(192,57,43,.5);}
+.q-tab.done .q-tab-num{background:#16a34a;border-color:#16a34a;color:#fff;}
+.q-tab-l{font-family:var(--F1);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);transition:color .22s;}
+.q-tab.active .q-tab-l{color:rgba(255,255,255,.85);}
+.q-tab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:var(--R);transform:scaleX(0);transition:transform .3s var(--ease);}
+.q-tab.active::after{transform:scaleX(1);}
+
+.q-body{padding:44px;}
+.q-sc{display:none;animation:qFadeIn .35s var(--ease) both;}
+.q-sc.active{display:block;}
+@keyframes qFadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.q-title{font-family:var(--F1);font-size:22px;font-weight:800;color:var(--T);margin-bottom:6px;}
+.q-sub{font-size:14px;color:var(--T3);margin-bottom:28px;line-height:1.6;}
+
+/* selector cards */
+.sel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px;margin-bottom:22px;}
+.sel-card{background:var(--WG);border:1.5px solid var(--BORDER);border-radius:var(--r);padding:20px 14px;text-align:center;cursor:pointer;transition:all .22s var(--ease);}
+.sel-card:hover{border-color:var(--R);}
+.sel-card.sel{border-color:var(--R);background:var(--RBG);box-shadow:0 0 0 3px rgba(192,57,43,.15);}
+.sel-ico{font-size:32px;margin-bottom:10px;}
+.sel-t{font-family:var(--F1);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--T);}
+.sel-s{font-size:11px;color:var(--T4);margin-top:4px;}
+
+/* measure */
+.mrow{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px;}
+.mf{flex:1;min-width:110px;}
+.ml{font-family:var(--F1);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--T4);margin-bottom:7px;display:block;}
+.mi-wrap{display:flex;align-items:center;background:var(--WG);border:1.5px solid var(--BORDER);border-radius:9px;overflow:hidden;transition:border-color .2s;}
+.mi-wrap:focus-within{border-color:var(--R);box-shadow:0 0 0 3px rgba(192,57,43,.1);}
+.mi{flex:1;background:none;border:none;padding:13px 14px;color:var(--T);font-size:16px;font-weight:600;outline:none;}
+.mu{padding:12px 14px;font-family:var(--F1);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--T4);background:rgba(0,0,0,.03);border-left:1px solid var(--BORDER);}
+.mx-label{font-size:14px;font-weight:500;color:var(--T3);display:flex;align-items:center;gap:8px;padding:0 10px;min-width:20px;}
+
+/* toggle */
+.tgl-row{display:flex;justify-content:space-between;align-items:center;background:var(--WG);border:1.5px solid var(--BORDER);border-radius:var(--r);padding:15px 18px;margin-bottom:12px;transition:border-color .2s;}
+.tgl-row:hover{border-color:var(--R);}
+.tgl-info strong{display:block;font-size:14px;font-weight:600;color:var(--T);margin-bottom:2px;}
+.tgl-info span{font-size:12px;color:var(--T4);}
+.tgl{position:relative;width:50px;height:27px;flex-shrink:0;}
+.tgl input{opacity:0;width:0;height:0;}
+.tgl-s{position:absolute;inset:0;background:var(--WG3);border:1.5px solid var(--BORDER2);border-radius:14px;cursor:pointer;transition:all .28s;}
+.tgl-s::before{content:'';position:absolute;height:19px;width:19px;left:4px;bottom:3px;background:rgba(0,0,0,.2);border-radius:50%;transition:all .28s;}
+.tgl input:checked+.tgl-s{background:var(--R);border-color:var(--R);}
+.tgl input:checked+.tgl-s::before{transform:translateX(23px);background:#fff;}
+
+/* nav */
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:28px;border-top:1.5px solid var(--BORDER);}
+.q-prog{flex:1;height:3px;background:var(--WG3);border-radius:2px;margin:0 24px;}
+.q-prog-fill{height:100%;background:var(--R);border-radius:2px;transition:width .38s var(--ease);}
+
+/* resumen */
+.res-card{background:var(--WG);border:1.5px solid var(--BORDER);border-radius:var(--rL);padding:36px;}
+.res-title{font-family:var(--F1);font-size:24px;font-weight:800;color:var(--R);margin-bottom:24px;}
+.res-row{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--BORDER);}
+.res-row:last-of-type{border-bottom:none;}
+.res-k{font-family:var(--F1);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--T4);}
+.res-v{font-size:13.5px;font-weight:600;color:var(--T);text-align:right;max-width:55%;}
+.res-est{margin-top:22px;background:var(--RBG);border:1.5px solid rgba(192,57,43,.25);border-radius:var(--r);padding:20px;text-align:center;}
+.res-est-l{font-size:11px;color:var(--T4);text-transform:uppercase;letter-spacing:2px;margin-bottom:7px;}
+.res-est-v{font-family:var(--F1);font-size:28px;font-weight:900;color:var(--R);}
+.res-est-n{font-size:11px;color:var(--T4);margin-top:5px;}
+.res-btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+  .specs-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:900px){
+  .nos-grid,.pd-grid,.ct-grid{grid-template-columns:1fr;gap:44px;}
+  .nos-stat-card,.nos-stat-card2{display:none;}
+  .frow{grid-template-columns:1fr;}
+  .q-tab-l{display:none;}
+}
+@media(max-width:768px){
+  .vid-grid-2{grid-template-columns:1fr!important;}
+  .nav-links,.nav-cta{display:none!important;}
+  .burger{display:flex;}
+  .prod-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;gap:36px;}
+  .tb-l,.tb-r{justify-content:center;width:100%;}
+  .hero-stats{gap:20px;}
+  .gal-grid{grid-template-columns:1fr 1fr;}
+  .g-item.tall{grid-row:auto;}.g-item.wide{grid-column:auto;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .q-body{padding:24px 18px;}
+}
+@media(max-width:480px){
+  .gal-grid{grid-template-columns:1fr;}
+  .hero-btns,.ph-btns{flex-direction:column;}
+  .specs-grid{grid-template-columns:1fr;}
+  .sel-grid{grid-template-columns:repeat(2,1fr);}
+}
+`;
+// ── SVG ICONS ──────────────────────────────────────────────
+const WA_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+const IG_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>`;
+
+// ── DATA ───────────────────────────────────────────────────
+const PRODS = [
+  {
+    id:"cajon-exterior",
+    name:"Sistema Cajón Mini Exterior",
+    short:"Cajón Exterior",
+    badge:"Más vendido",badgeCls:"",
+    tag:"Instalación sin obras · Fachada",
+    desc:"Sistema de persiana con cajón de aluminio que se instala sobre la fachada sin necesidad de albañilería ni demoliciones. Fabricado a medida con lamas inyectadas con poliuretano.",
+    lead:"La solución ideal para sumar una persiana sin modificar tu hogar. El cajón exterior se monta sobre la pared existente con resultado prolijo y profesional, generalmente en el mismo día.",
+    body:"Fabricado con aluminio de alta aleación, el cajón mini exterior incorpora lamas inyectadas con poliuretano que ofrecen excelente aislamiento térmico y acústico. Las guías de aluminio extruido garantizan movimiento suave y silencioso. Disponible con accionamiento manual por cinta, correa, o motorizado WiFi.",
+    applications:["Casas, departamentos y oficinas sin cajón previo","Remodelaciones donde se evita obra","Balcones y terrazas en altura","Edificios y propiedades en alquiler"],
+    benefits:[
+      {ico:"🏗️",t:"Sin obras",d:"Montaje sobre fachada existente. Sin rompimiento ni reparaciones."},
+      {ico:"🌡️",t:"Aislamiento térmico",d:"Lamas con núcleo de poliuretano reducen pérdida de calor hasta 40%."},
+      {ico:"🔇",t:"Aislamiento acústico",d:"Reduce significativamente el ingreso de ruido exterior."},
+      {ico:"🔒",t:"Seguridad",d:"Barrera física que dificulta el acceso desde el exterior."},
+      {ico:"⚙️",t:"Bajo mantenimiento",d:"Aluminio resistente a la corrosión con mínimas necesidades de cuidado."},
+    ],
+    specs:[
+      {ico:"📏",t:"Ancho lama",v:"43mm / 55mm"},{ico:"🎨",t:"Colores",v:"14 disponibles"},
+      {ico:"⚡",t:"Motorización",v:"WiFi + RC"},{ico:"🛡️",t:"Material",v:"Aluminio 6063"},
+      {ico:"📐",t:"Max. medida",v:"3,5m × 3m"},{ico:"✅",t:"Garantía",v:"3 años"},
+    ],
+    colors:[{n:"Blanco",h:"#f0f0f0"},{n:"Marfil",h:"#ede8d0"},{n:"Beige",h:"#c8b89a"},{n:"Gris",h:"#909090"},{n:"Antr.",h:"#383838"},{n:"Bronze",h:"#7a5030"}],
+    faqs:[
+      {q:"¿Cuánto tarda la instalación?",a:"Una ventana estándar se instala en 2-3 horas. Sin polvo ni escombros."},
+      {q:"¿Necesito hacer obra previa?",a:"No. El cajón exterior se monta directamente sobre la pared sin obra previa ni posterior."},
+      {q:"¿Se puede motorizar después?",a:"Sí, la motorización se puede agregar en cualquier momento sin modificar la estructura."},
+      {q:"¿Tiene garantía?",a:"Sí, 3 años sobre materiales y mano de obra. Cobertura total ante defectos de fabricación."},
+    ],
+    heroKey:"img_ext01",
+    imgKeys:["img_ext01","img_barrio","img_2979"],
+    imgLabels:["Cajón Mini Exterior","Persiana tipo barrio","Instalación exterior"],
+    quoterTipos:[{ico:"🏠",t:"Casa / PH",s:"Residencial"},{ico:"🏢",t:"Depto.",s:"Edificio"},{ico:"🏪",t:"Comercio",s:"Local"},{ico:"🏭",t:"Industria",s:"Fábrica"}],
+    quoterMec:[{ico:"🖐️",t:"Cinta manual",s:"Interior"},{ico:"⚡",t:"Motor WiFi",s:"App + Alexa"},{ico:"📡",t:"Control remoto",s:"Sin cable"},{ico:"🔘",t:"Tecla mural",s:"Empotrada"}],
+  },
+  {
+    id:"aluminio-inyectado",
+    name:"Persianas Aluminio Inyectado",
+    short:"Aluminio Inyectado",
+    badge:"Alta gama",badgeCls:"dark",
+    tag:"Máxima performance · Premium",
+    desc:"Las persianas de aluminio inyectado representan el tope de la gama. Lamas rellenas con espuma de poliuretano de alta densidad para el máximo rendimiento térmico, acústico y de seguridad.",
+    lead:"La persiana de mayor rendimiento del mercado. Las lamas inyectadas con poliuretano de alta densidad ofrecen aislamiento térmico y acústico excepcional, combinando máxima resistencia con diseño moderno.",
+    body:"El núcleo de poliuretano de alta densidad actúa como un verdadero aislante térmico y acústico, reduciendo la transferencia de calor y el ruido exterior de forma notablemente superior a los modelos estándar. Disponibles en tablillas de 43mm y 55mm, con amplia gama de colores y acabados. Compatible con guías estándar y especiales para ventanas de barrio.",
+    applications:["Dormitorios y cuartos de bebé","Oficinas y estudios con requisitos acústicos","Propiedades de alquiler premium","Viviendas con grandes aberturas al exterior","Zonas con alto tráfico o ruido urbano"],
+    benefits:[
+      {ico:"⭐",t:"Máximo aislamiento",d:"El mejor rendimiento térmico y acústico del mercado en persiana enrollable."},
+      {ico:"💪",t:"Alta resistencia",d:"Aluminio de alta aleación con núcleo de poliuretano inyectado a presión."},
+      {ico:"🎨",t:"Variedad de colores",d:"Bronce, negro, blanco, gris, símil madera y colores especiales a pedido."},
+      {ico:"🔧",t:"Fácil instalación",d:"Compatible con guías estándar y con sistemas de guía especial para barrio."},
+      {ico:"🔒",t:"Seguridad antirrobo",d:"Opción autoblocante disponible: se bloquea automáticamente ante intento de forzado."},
+    ],
+    specs:[
+      {ico:"📏",t:"Tablilla",v:"43mm / 55mm"},{ico:"🎨",t:"Colores",v:"Bronce, Negro, Blanco, Gris, SM"},
+      {ico:"🌡️",t:"Aislamiento",v:"Superior"},{ico:"🛡️",t:"Material",v:"Al. inyectado"},
+      {ico:"📐",t:"Máx. ancho",v:"2,5m"},{ico:"✅",t:"Garantía",v:"3 años"},
+    ],
+    colors:[{n:"Bronce",h:"#7a5030"},{n:"Negro",h:"#1a1a1a"},{n:"Blanco",h:"#f0f0f0"},{n:"Gris",h:"#909090"},{n:"Símil madera",h:"#8b6040"}],
+    faqs:[
+      {q:"¿Qué diferencia hay con las de PVC?",a:"El aluminio inyectado es más resistente, durable y tiene mejor comportamiento térmico que el PVC. No se deforma con calor ni frío extremos."},
+      {q:"¿Se pueden reemplazar mis persianas viejas?",a:"Perfectamente. Todas son reemplazables. Si tenés cortinas tipo barrio, indicalo en tu pedido."},
+      {q:"¿Cómo se toman las medidas?",a:"Fondo a fondo de guías para el ancho, y medida de ventana +20cm del rollo para el alto."},
+      {q:"¿Incluye guías y accesorios?",a:"Sí, cada persiana se entrega con zócalo terminal extruido, guías y todos los accesorios necesarios para la instalación."},
+    ],
+    heroKey:"img_2819",
+    imgKeys:["img_2819","img_6875","img_9891"],
+    imgLabels:["Aluminio Inyectado","Vista instalación","Detalle terminado"],
+    quoterTipos:[{ico:"🏠",t:"Casa",s:"Residencial"},{ico:"🏢",t:"Edificio",s:"Depto."},{ico:"🏪",t:"Comercio",s:"Local"},{ico:"🏫",t:"Institución",s:"Escuela/Oficina"}],
+    quoterMec:[{ico:"🖐️",t:"Cinta manual",s:"Correa"},{ico:"⚡",t:"Motor WiFi",s:"Alexa"},{ico:"📡",t:"Control remoto",s:"Sin cable"},{ico:"🔒",t:"Autoblocante",s:"Seguridad"}],
+  },
+  {
+    id:"barrio-regulable",
+    name:"Persianas Tipo Barrio",
+    short:"Persianas Barrio",
+    badge:"Clásico premium",badgeCls:"blue",
+    tag:"Sistema tradicional renovado",
+    desc:"Las clásicas persianas de aluminio de barrio, ahora con mejores materiales, más colores y opción de motorización. Compatibles con guías existentes para recambio sin obra.",
+    lead:"La persiana más popular de Argentina, ahora con calidad premium. Fabricadas con aluminio laminado de origen europeo y pinturas resistentes a UV, con sistema de guía adaptable para instalación sobre las existentes.",
+    body:"Fabricadas con aluminio laminado en frío de origen europeo, ya vienen lacadas con pinturas resistentes a los rayos UV. La espuma de poliuretano actúa como excelente aislante térmico y acústico. El modelo de 43mm utiliza una guía adaptable que permite instalarlas en las guías tradicionales, facilitando el recambio de cualquier persiana vieja.",
+    applications:["Reemplazo de persianas viejas tipo barrio","Casas con guías existentes","Departamentos y PH","Instalación de primera vez en obra nueva"],
+    benefits:[
+      {ico:"♻️",t:"Recambio sin obra",d:"Se instalan en las guías existentes tipo barrio. Sin demolición ni reparaciones."},
+      {ico:"🌿",t:"Material europeo",d:"Aluminio laminado en frío de origen europeo, con pinturas resistentes UV."},
+      {ico:"🌡️",t:"Aislamiento",d:"Espuma de poliuretano que aísla térmica y acústicamente."},
+      {ico:"🎨",t:"Colores",d:"Bronce, negro, blanco, gris y símil madera. Paleta completa siempre en stock."},
+      {ico:"⚡",t:"Motorizable",d:"Compatible con motor a tecla, remoto o WiFi para mayor comodidad."},
+    ],
+    specs:[
+      {ico:"📏",t:"Tablilla",v:"43mm"},{ico:"🎨",t:"Colores",v:"5 + Símil madera"},
+      {ico:"🌡️",t:"Aislante",v:"Poliuretano"},{ico:"🛡️",t:"Material",v:"Al. laminado"},
+      {ico:"📐",t:"Máx. ancho",v:"2,5m"},{ico:"✅",t:"Garantía",v:"3 años"},
+    ],
+    colors:[{n:"Bronce",h:"#7a5030"},{n:"Negro",h:"#1a1a1a"},{n:"Blanco",h:"#f0f0f0"},{n:"Gris",h:"#909090"},{n:"Símil M.",h:"#8b6040"}],
+    faqs:[
+      {q:"¿Se pueden poner en las guías que tengo?",a:"Sí, las tablillas de 43mm traen una guía adaptable para instalarse en las guías tradicionales tipo barrio."},
+      {q:"¿Se pueden automatizar?",a:"Sí, se pueden motorizar con motor a tecla, remoto o WiFi. Se puede hacer en la instalación inicial o después."},
+      {q:"¿Hacen envíos?",a:"Sí, realizamos envíos a todo el GBA. Para el interior, coordinamos con transporte a cargo del cliente."},
+    ],
+    heroKey:"img_barrio",
+    imgKeys:["img_barrio","img_ext01","img_2979"],
+    imgLabels:["Persiana tipo barrio","Vista exterior","Detalle del sistema"],
+    quoterTipos:[{ico:"🏠",t:"Casa",s:"Barrio"},{ico:"🏢",t:"Depto.",s:"Edificio"},{ico:"🏪",t:"Comercio",s:"Local"},{ico:"🔁",t:"Recambio",s:"Existente"}],
+    quoterMec:[{ico:"🖐️",t:"Cinta manual",s:"Correa interior"},{ico:"⚡",t:"Motor WiFi",s:"Alexa"},{ico:"📡",t:"Control remoto",s:"Sin cable"},{ico:"🔘",t:"Tecla mural",s:"Empotrada"}],
+  },
+  {
+    id:"roller-blackout",
+    name:"Cortina Roller Blackout",
+    short:"Roller Blackout",
+    badge:"Oscuridad total",badgeCls:"dark",
+    tag:"100% luz bloqueada · Alta privacidad",
+    desc:"Tela técnica que bloquea el 100% de la luz solar con cassette cerrado que impide filtraciones laterales. Privacidad absoluta y regulación térmica para dormitorios y espacios premium.",
+    lead:"Para quienes valoran el descanso absoluto. La cortina roller blackout elimina completamente el paso de la luz exterior, crea un ambiente oscuro y silencioso, y suma aislamiento térmico real.",
+    body:"Fabricadas con telas técnicas de alta densidad con tratamiento opacante en el reverso, estas cortinas garantizan oscuridad total en cualquier horario. El sistema de cassette cerrado impide el ingreso de luz lateral. Disponibles en accionamiento manual con cadena, o con motor tubular integrado para control por app o WiFi.",
+    applications:["Dormitorios principales y cuartos de bebé","Salas de cine home theater","Consultorios y espacios de salud","Salas de reuniones y presentaciones"],
+    benefits:[
+      {ico:"🌑",t:"100% oscuridad",d:"Bloqueo total con cassette cerrado que evita filtraciones laterales."},
+      {ico:"🔒",t:"Privacidad total",d:"Imposible ver desde el exterior en cualquier momento del día."},
+      {ico:"🌡️",t:"Aislamiento térmico",d:"La tela densa reduce la transferencia de calor en ambas estaciones."},
+      {ico:"🎨",t:"+30 colores",d:"Amplio catálogo de colores y texturas para cada estilo."},
+      {ico:"📱",t:"Motorizable",d:"Con motor tubular integrado compatible con app, Alexa y Google Home."},
+    ],
+    specs:[
+      {ico:"🌑",t:"Opacidad",v:"100%"},{ico:"🎨",t:"Colores",v:"+30"},
+      {ico:"⚡",t:"Motorización",v:"Disponible"},{ico:"📐",t:"Max. ancho",v:"3,8m"},
+      {ico:"🛡️",t:"Material",v:"Tela técnica"},{ico:"✅",t:"Garantía",v:"3 años"},
+    ],
+    colors:[{n:"Blanco",h:"#f5f5f5"},{n:"Crudo",h:"#e8dcc8"},{n:"Gris cl.",h:"#c0c0c0"},{n:"Gris osc.",h:"#606060"},{n:"Negro",h:"#1a1a1a"},{n:"Beige",h:"#d4c4a0"}],
+    faqs:[
+      {q:"¿Bloquea realmente el 100%?",a:"Sí, con el cassette cerrado no quedan filtraciones. La oscuridad es total incluso días muy soleados."},
+      {q:"¿Se puede limpiar fácilmente?",a:"Sí, la tela es lavable a mano con agua fría y jabón neutro, sin desmontaje."},
+      {q:"¿Se puede motorizar?",a:"Sí, todos nuestros rollers se fabrican con opción de motor tubular integrado, compatible con WiFi, Alexa y Google Home."},
+    ],
+    heroKey:"img_oficina",
+    imgKeys:["img_oficina","img_blackout","img_2819"],
+    imgLabels:["Blackout en oficina comercial","Detalle de la tela","Instalación terminada"],
+    quoterTipos:[{ico:"🛏️",t:"Dormitorio",s:"Principal/infantil"},{ico:"🎬",t:"Cine en casa",s:"Home theater"},{ico:"🏢",t:"Oficina",s:"Reuniones"},{ico:"🏥",t:"Consultorio",s:"Médico"}],
+    quoterMec:[{ico:"🔗",t:"Cadena manual",s:"Silenciosa"},{ico:"⚡",t:"Motor WiFi",s:"Alexa"},{ico:"📡",t:"Control remoto",s:"Sin cable"},{ico:"🔘",t:"Tecla mural",s:"Empotrada"}],
+  },
+  {
+    id:"roller-sunscreen",
+    name:"Cortina Roller Sunscreen",
+    short:"Roller Sunscreen",
+    badge:"Filtra UV",badgeCls:"blue",
+    tag:"Vista exterior · Luz controlada",
+    desc:"Filtra hasta el 90% de los rayos UV manteniendo la vista al exterior. Sin deslumbramiento en pantallas, protección solar real y estética contemporánea para livings y oficinas.",
+    lead:"Disfrutá de luz natural suavizada sin perder la vista al exterior. La sunscreen regula la temperatura, elimina el deslumbramiento y protege el mobiliario del deterioro solar.",
+    body:"Las telas sunscreen tienen fibras de PVC y poliéster entretejidas que crean una malla técnica de apertura variable (1%, 3%, 5%, 10%) según el nivel de filtrado deseado. A mayor apertura, mayor vista y luminosidad pero menor privacidad nocturna. Disponibles en más de 20 colores.",
+    applications:["Livings y comedores con sol directo","Oficinas con monitores y pantallas","Restaurantes y comercios","Grandes ventanales y balcones"],
+    benefits:[
+      {ico:"☀️",t:"Filtra UV",d:"Bloquea hasta el 90% de los rayos UV que deterioran muebles y pisos."},
+      {ico:"👁️",t:"Vista al exterior",d:"Mantiene la visión hacia afuera con luminosidad suavizada."},
+      {ico:"🌡️",t:"Control térmico",d:"Reduce significativamente la ganancia de calor solar en verano."},
+      {ico:"💻",t:"Sin deslumbramiento",d:"Elimina el reflejo solar en pantallas y monitores."},
+      {ico:"🎨",t:"Estética moderna",d:"Telas técnicas en más de 20 colores y texturas."},
+    ],
+    specs:[
+      {ico:"☀️",t:"Filtrado UV",v:"Hasta 90%"},{ico:"🎨",t:"Colores",v:"+20"},
+      {ico:"⚡",t:"Motorización",v:"Disponible"},{ico:"📐",t:"Max. ancho",v:"3,8m"},
+      {ico:"👁️",t:"Apertura",v:"1%-10%"},{ico:"✅",t:"Garantía",v:"3 años"},
+    ],
+    colors:[{n:"Blanco",h:"#f0f0f0"},{n:"Arena",h:"#d4b896"},{n:"Gris perla",h:"#c8c8c8"},{n:"Beige",h:"#c8ae88"},{n:"Gris med.",h:"#888888"},{n:"Carbón",h:"#484848"}],
+    faqs:[
+      {q:"¿Qué apertura de malla recomiendan?",a:"Para oficinas con monitores recomendamos 3%. Para livings, 5% ofrece buen equilibrio. Para privacidad nocturna, combinar con blackout."},
+      {q:"¿Se puede ver desde afuera de noche?",a:"De noche con luz interior, sí se puede ver. Para privacidad nocturna recomendamos el sistema doble."},
+      {q:"¿Protege los muebles del sol?",a:"Sí, al bloquear hasta el 90% de los rayos UV protege mobiliario, pisos de madera y tapizados."},
+    ],
+    heroKey:"img_comedor",
+    imgKeys:["img_comedor","img_living_hero","img_rollers_bl"],
+    imgLabels:["Sunscreen en comedor","Living con sunscreen gris","Rollers blancos instalados"],
+    quoterTipos:[{ico:"🛋️",t:"Living",s:"Residencial"},{ico:"💼",t:"Oficina",s:"Comercial"},{ico:"🍽️",t:"Restaurant",s:"Gastronómico"},{ico:"🏬",t:"Local",s:"Comercio"}],
+    quoterMec:[{ico:"🔗",t:"Cadena manual",s:"Silenciosa"},{ico:"⚡",t:"Motor WiFi",s:"Alexa"},{ico:"📡",t:"Control remoto",s:"Sin cable"},{ico:"🔘",t:"Tecla mural",s:"Empotrada"}],
+  },
+  {
+    id:"automatizacion",
+    name:"Automatizaciones WiFi",
+    short:"Automatización",
+    badge:"Smart Home",badgeCls:"blue",
+    tag:"App · Alexa · Google Home",
+    desc:"Motor tubular con módulo WiFi para control desde el celular, Alexa o Google Home. Compatible con cualquier marca. Instalación limpia sin cableado visible. Control remoto de respaldo incluido.",
+    lead:"Convertí cualquier persiana o cortina en sistema inteligente. Sin importar la marca instalada, podemos incorporar un motor WiFi que se integra con tu hogar conectado en una misma tarde.",
+    body:"Los motores tubulares que instalamos son premium: silenciosos, con límites programables y módulo WiFi integrado. Instalación limpia sin cableado visible. Compatible con Alexa, Google Home y aplicaciones móviles iOS y Android. Control remoto de respaldo incluido en todos los kits.",
+    applications:["Persianas de aluminio existentes sin motor","Cortinas roller nuevas o ya instaladas","Portones de garaje enrollables","Integración en proyectos de domótica"],
+    benefits:[
+      {ico:"📱",t:"App móvil",d:"Control desde cualquier lugar del mundo con tu smartphone."},
+      {ico:"🗣️",t:"Asistentes de voz",d:"Compatible con Alexa, Google Home y Siri Shortcuts."},
+      {ico:"⏰",t:"Programación",d:"Configurá horarios de apertura y cierre automáticos."},
+      {ico:"🔇",t:"Motor silencioso",d:"Sistema anti-vibratorio para funcionamiento silencioso."},
+      {ico:"🔧",t:"Universal",d:"Instalación en persianas de cualquier marca y modelo."},
+    ],
+    specs:[
+      {ico:"📡",t:"Conectividad",v:"WiFi 2.4GHz"},{ico:"🔊",t:"Ruido",v:"<35dB"},
+      {ico:"⚡",t:"Potencia",v:"10/20/40Nm"},{ico:"📱",t:"App",v:"iOS + Android"},
+      {ico:"🗣️",t:"Voz",v:"Alexa + Google"},{ico:"✅",t:"Garantía",v:"2 años"},
+    ],
+    colors:[{n:"Negro",h:"#1a1a1a"},{n:"Blanco",h:"#f0f0f0"},{n:"Plata",h:"#c0c0c0"}],
+    faqs:[
+      {q:"¿Se puede instalar en una persiana que ya tengo?",a:"Sí, en la mayoría de los casos la motorización se puede incorporar sin reemplazar cajón ni lamas."},
+      {q:"¿Necesita cable eléctrico?",a:"El motor requiere alimentación 220V. Si no hay cable previo, coordinamos la instalación eléctrica."},
+      {q:"¿Funciona sin internet?",a:"Sí, el control remoto incluido funciona siempre. La app requiere WiFi."},
+    ],
+    heroKey:"img_2927",
+    imgKeys:["img_2927","img_ext01","img_2819"],
+    imgLabels:["Motor WiFi instalado","Control app","Vista del sistema"],
+    quoterTipos:[{ico:"🪟",t:"Persiana",s:"Aluminio"},{ico:"🌅",t:"Cortina roller",s:"Blackout/Sun"},{ico:"🚪",t:"Portón",s:"Enrollable"},{ico:"⛱️",t:"Toldo",s:"Exterior"}],
+    quoterMec:[{ico:"📱",t:"App WiFi",s:"Solo app"},{ico:"📡",t:"Control + WiFi",s:"Combo"},{ico:"🗣️",t:"Alexa / Google",s:"Solo voz"},{ico:"🔘",t:"Tecla + WiFi",s:"Mural + App"}],
+  },
+];
+
+// ── HOOKS ──────────────────────────────────────────────────
+function useReveal(){
+  useEffect(()=>{
+    const els = document.querySelectorAll('.sr,.sr-l,.sr-r');
+    const obs = new IntersectionObserver(es=>{
+      es.forEach(e=>{if(e.isIntersecting) e.target.classList.add('in');});
+    },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(el=>obs.observe(el));
+    return()=>obs.disconnect();
+  });
+}
+function useNavScroll(){
+  useEffect(()=>{
+    const n=document.getElementById('mainnav');
+    const h=()=>n?.classList.toggle('sc',window.scrollY>40);
+    window.addEventListener('scroll',h);
+    return()=>window.removeEventListener('scroll',h);
+  },[]);
+}
+// 3D tilt
+function use3DTilt(ref){
+  useEffect(()=>{
+    if(!ref.current) return;
+    const el=ref.current;
+    const onMove=e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`translateY(-12px) scale(1.01) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
+      el.style.transition='transform .1s';
+    };
+    const onLeave=()=>{el.style.transform='';el.style.transition='transform .5s';};
+    el.addEventListener('mousemove',onMove);
+    el.addEventListener('mouseleave',onLeave);
+    return()=>{el.removeEventListener('mousemove',onMove);el.removeEventListener('mouseleave',onLeave);};
+  },[ref]);
+}
+// ── COMPONENTS ─────────────────────────────────────────────
+
+function Topbar(){
+  return(
+    <div className="topbar">
+      <div className="tb-l">
+        <div className="tbi">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Av. Gral. J. G. Lemos 2251, Malvinas Argentinas
+        </div>
+        <div className="tbi">🕐 Lun–Vie 9–13h y 14–17h</div>
+      </div>
+      <div className="tb-r">
+        <div className="tbi">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <a href="tel:+541160054323">+54 11 6005-4323</a>
+        </div>
+        <div className="tbi">
+          <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:13,height:13,display:'inline-block',verticalAlign:'middle'}}/>
+          <a href="https://wa.me/5491160054323" target="_blank">WhatsApp</a>
+        </div>
+        <div className="tbi">📧 <a href="mailto:persianas202@gmail.com">persianas202@gmail.com</a></div>
+      </div>
+    </div>
+  );
+}
+
+function Navbar({onNav,cur}){
+  const [mob,setMob]=useState(false);
+  useNavScroll();
+  const go=(v,p=null)=>{setMob(false);onNav(v,p);};
+  return(
+    <>
+      <nav className="navbar" id="mainnav">
+        <div className="navbar-inner">
+          <a href="#" className="nav-logo" onClick={e=>{e.preventDefault();go('home');}}>
+            <img src={LOGO_IMG} alt="Persianas 202" style={{height:38,width:'auto',objectFit:'contain'}}/>
+            <div style={{display:'none'}}><div className="nav-logo-name">Persianas 202</div></div>
+          </a>
+          <ul className="nav-links">
+            <li className={cur==='home'?'act':''}><a className="nl" href="#" onClick={e=>{e.preventDefault();go('home');}}>Inicio</a></li>
+            <li><a className="nl" href="#" onClick={e=>{e.preventDefault();go('home','nosotros');}}>Empresa</a></li>
+            <li>
+              <button className="nl">Productos <span className="dd-arr">▼</span></button>
+              <div className="dropdown">
+                {PRODS.map(p=>(
+                  <button key={p.id} onClick={()=>go('product',p.id)}>
+                    {p.id==='roller-blackout'?'🌑':p.id==='roller-sunscreen'?'☀️':p.id==='automatizacion'?'📱':p.id==='aluminio-inyectado'?'🏗️':p.id==='barrio-regulable'?'🪟':'🔲'}
+                    {' '}{p.short}
+                  </button>
+                ))}
+              </div>
+            </li>
+            <li><a className="nl" href="#" onClick={e=>{e.preventDefault();go('home','galeria');}}>Galería</a></li>
+            <li><a className="nl" href="#" onClick={e=>{e.preventDefault();go('home','videos');}}>Videos</a></li>
+            <li><a className="nl" href="#" onClick={e=>{e.preventDefault();go('home','contacto');}}>Contacto</a></li>
+            <li><a href="https://wa.me/5491160054323?text=Hola!%20Quiero%20pedir%20un%20presupuesto" target="_blank" className="nl nav-cta">
+              <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:14,height:14,display:'inline-block',verticalAlign:'middle',marginRight:4}}/>
+              Presupuesto
+            </a></li>
+          </ul>
+          <div className={`burger ${mob?'open':''}`} onClick={()=>setMob(!mob)}>
+            <span/><span/><span/>
+          </div>
+        </div>
+      </nav>
+      <div className={`mob-menu ${mob?'open':''}`}>
+        <a href="#" onClick={e=>{e.preventDefault();go('home');}}>Inicio</a>
+        <a href="#" onClick={e=>{e.preventDefault();go('home','nosotros');}}>Empresa</a>
+        <a href="#" onClick={e=>{e.preventDefault();go('home','productos');}}>Productos</a>
+        {PRODS.map(p=><button key={p.id} className="mob-sub" onClick={()=>go('product',p.id)}>{p.short}</button>)}
+        <a href="#" onClick={e=>{e.preventDefault();go('home','galeria');}}>Galería</a>
+        <a href="#" onClick={e=>{e.preventDefault();go('home','videos');}}>Videos</a>
+        <a href="#" onClick={e=>{e.preventDefault();go('home','contacto');}}>Contacto</a>
+        <a href="https://wa.me/5491160054323" target="_blank" className="mob-wa">
+          <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:18,height:18,fill:'#fff'}}/>
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </>
+  );
+}
+
+function Ticker({reverse}){
+  const items=["Persianas de Aluminio","Cajón Mini Exterior","Roller Blackout","Roller Sunscreen","Automatizaciones WiFi","Instalación Sin Obras","Fabricación a Medida","Smart Home","Malvinas Argentinas","Control WiFi"];
+  const full=[...items,...items];
+  return(
+    <div className="ticker">
+      <div className="ticker-inner" style={reverse?{animationDirection:'reverse'}:{}}>
+        {full.map((t,i)=><span key={i}><span className="ti">{t}</span><span className="td"/></span>)}
+      </div>
+    </div>
+  );
+}
+
+function FloatingWA(){
+  return(
+    <a href="https://wa.me/5491160054323?text=Hola!%20Quiero%20pedir%20un%20presupuesto" target="_blank" className="fwa">
+      <div className="fwa-tip">Escribinos ahora</div>
+      <span dangerouslySetInnerHTML={{__html:WA_SVG}}/>
+    </a>
+  );
+}
+
+// CAROUSEL
+function Carousel({images}){
+  const [idx,setIdx]=useState(0);
+  const prev=()=>setIdx(i=>(i-1+images.length)%images.length);
+  const next=()=>setIdx(i=>(i+1)%images.length);
+  return(
+    <div>
+      <div className="car-wrap">
+        <div className="car-track" style={{transform:`translateX(-${idx*100}%)`}}>
+          {images.map((img,i)=>(
+            <div className="car-slide" key={i}>
+              <img src={img.url} alt={img.label} loading="lazy"/>
+              <div className="car-cap">{img.label}</div>
+            </div>
+          ))}
+        </div>
+        <button className="car-btn car-prev" onClick={prev}>←</button>
+        <button className="car-btn car-next" onClick={next}>→</button>
+      </div>
+      <div className="car-dots">
+        {images.map((_,i)=><div key={i} className={`car-dot ${i===idx?'active':''}`} onClick={()=>setIdx(i)}/>)}
+      </div>
+      <div className="car-thumbs">
+        {images.map((img,i)=>(
+          <div key={i} className={`car-thumb ${i===idx?'active':''}`} onClick={()=>setIdx(i)}>
+            <img src={img.url} alt={img.label} loading="lazy"/>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// FAQ
+function FAQ({faqs}){
+  const [open,setOpen]=useState(null);
+  return(
+    <div className="faq-list">
+      {faqs.map((f,i)=>(
+        <div key={i} className={`faq-item ${open===i?'open':''}`}>
+          <div className="faq-q" onClick={()=>setOpen(open===i?null:i)}>
+            {f.q}
+            <div className="faq-ico">+</div>
+          </div>
+          <div className="faq-a"><div className="faq-a-in">{f.a}</div></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// PRODUCT CARD (home)
+function ProdCard({prod,onNav,delay}){
+  const ref=useRef(null);
+  use3DTilt(ref);
+  return(
+    <div ref={ref} className={`pc sr`} style={{transitionDelay:`${delay*.1}s`}} onClick={()=>onNav('product',prod.id)}>
+      <div className="pc-img">
+        <img src={IMGS[prod.imgKeys[0]]} alt={prod.name} loading="lazy"/>
+        <div className="pc-overlay"/>
+        <div className="pc-strips">{[...Array(8)].map((_,k)=><div className="pc-strip" key={k}/>)}</div>
+        <div className={`pc-badge ${prod.badgeCls}`}>{prod.badge}</div>
+      </div>
+      <div className="pc-body">
+        <div className="pc-title">{prod.short}</div>
+        <div className="pc-desc">{prod.desc.slice(0,95)}…</div>
+        <div className="pc-chips">
+          {prod.benefits.slice(0,3).map(b=><span className="chip" key={b.t}>{b.t}</span>)}
+        </div>
+        <div className="pc-foot">
+          <span className="pc-cta-txt">Ver producto →</span>
+          <div className="pc-arr">→</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// QUOTER
+function Quoter({prod}){
+  const STEPS=['Ambiente','Medidas','Opciones','Datos','Resumen'];
+  const [step,setStep]=useState(0);
+  const [d,setD]=useState({tipo:'',mec:'',ancho:'',alto:'',qty:'1',color:'',motor:false,nombre:'',tel:'',email:'',zona:'',obs:''});
+  const set=(k,v)=>setD(x=>({...x,[k]:v}));
+  const prog=((step+1)/STEPS.length)*100;
+  const canNext=[()=>!!d.tipo,()=>d.ancho&&d.alto,()=>true,()=>d.nombre&&d.tel&&d.email];
+  function buildMsg(){
+    return encodeURIComponent([
+      `📋 SOLICITUD DE PRESUPUESTO — Persianas 202`,``,
+      `📦 Producto: ${prod.name}`,
+      `🏠 Ambiente: ${d.tipo}`,`⚙️ Mecanismo: ${d.mec}`,
+      `📏 Medidas: ${d.ancho}cm × ${d.alto}cm`,`🔢 Cantidad: ${d.qty} unidad/es`,
+      `🎨 Color: ${d.color}`,`⚡ Motorizado: ${d.motor?'Sí':'No'}`,``,
+      `👤 Nombre: ${d.nombre}`,`📞 Teléfono: ${d.tel}`,`📧 Email: ${d.email}`,
+      `📍 Zona: ${d.zona||'—'}`,d.obs?`📝 Obs: ${d.obs}`:'',
+    ].filter(Boolean).join('\n'));
+  }
+  return(
+    <div className="quoter-sec" id="cotizador">
+      <div className="inner">
+        <div style={{textAlign:'center',marginBottom:44}} className="sr">
+          <span className="sec-label">Cotizador online</span>
+          <h2 className="sec-h" style={{marginBottom:12}}>Tu presupuesto, <span>en segundos</span></h2>
+          <p className="sec-p" style={{margin:'0 auto'}}>Completá los datos y envianos la consulta armada directamente por WhatsApp.</p>
+        </div>
+        <div className="q-wrap sr d2">
+          {/* STEPS */}
+          <div className="q-steps">
+            {STEPS.map((s,i)=>(
+              <div key={i} className={`q-tab ${i===step?'active':''} ${i<step?'done':''}`} onClick={()=>i<step&&setStep(i)}>
+                <div className="q-tab-num">{i<step?'✓':i+1}</div>
+                <div className="q-tab-l">{s}</div>
+              </div>
+            ))}
+          </div>
+          <div className="q-body">
+            {/* S0 */}
+            <div className={`q-sc ${step===0?'active':''}`}>
+              <div className="q-title">¿Dónde va instalado?</div>
+              <div className="q-sub">Seleccioná el tipo de ambiente para personalizar tu cotización.</div>
+              <div className="sel-grid">
+                {prod.quoterTipos.map((t,i)=>(
+                  <div key={i} className={`sel-card ${d.tipo===t.t?'sel':''}`} onClick={()=>set('tipo',t.t)}>
+                    <div className="sel-ico">{t.ico}</div>
+                    <div className="sel-t">{t.t}</div>
+                    <div className="sel-s">{t.s}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* S1 */}
+            <div className={`q-sc ${step===1?'active':''}`}>
+              <div className="q-title">Medidas de la abertura</div>
+              <div className="q-sub">Ingresá el ancho y alto en centímetros. Si tenés varias, ingresá las de la más grande.</div>
+              <div className="mrow">
+                <div className="mf">
+                  <span className="ml">Ancho</span>
+                  <div className="mi-wrap"><input className="mi" type="number" min="30" max="400" value={d.ancho} onChange={e=>set('ancho',e.target.value)} placeholder="120"/><div className="mu">cm</div></div>
+                </div>
+                <div className="mx-label">×</div>
+                <div className="mf">
+                  <span className="ml">Alto</span>
+                  <div className="mi-wrap"><input className="mi" type="number" min="30" max="350" value={d.alto} onChange={e=>set('alto',e.target.value)} placeholder="200"/><div className="mu">cm</div></div>
+                </div>
+                <div className="mf" style={{maxWidth:130}}>
+                  <span className="ml">Cantidad</span>
+                  <div className="mi-wrap"><input className="mi" type="number" min="1" max="99" value={d.qty} onChange={e=>set('qty',e.target.value)}/><div className="mu">unid.</div></div>
+                </div>
+              </div>
+              {d.ancho&&d.alto&&(
+                <div style={{background:'rgba(192,57,43,.07)',border:'1.5px solid rgba(192,57,43,.2)',borderRadius:10,padding:'13px 18px',display:'flex',gap:12,alignItems:'center',marginTop:6}}>
+                  <span style={{fontSize:22}}>📐</span>
+                  <div>
+                    <div style={{fontFamily:'var(--F1)',fontWeight:700,fontSize:14,color:'var(--T)'}}>Superficie: {Math.round(d.ancho*d.alto/10000*100)/100} m²</div>
+                    <div style={{fontSize:12,color:'var(--T4)',marginTop:2}}>× {d.qty} unidad/es = {Math.round(d.ancho*d.alto/10000*d.qty*100)/100} m² total</div>
+                  </div>
+                </div>
+              )}
+            </div>
+            {/* S2 */}
+            <div className={`q-sc ${step===2?'active':''}`}>
+              <div className="q-title">Mecanismo y opciones</div>
+              <div className="q-sub">Elegí el tipo de accionamiento, color y opciones adicionales.</div>
+              <div className="sel-grid" style={{marginBottom:26}}>
+                {prod.quoterMec.map((m,i)=>(
+                  <div key={i} className={`sel-card ${d.mec===m.t?'sel':''}`} onClick={()=>set('mec',m.t)}>
+                    <div className="sel-ico">{m.ico}</div>
+                    <div className="sel-t">{m.t}</div>
+                    <div className="sel-s">{m.s}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{fontFamily:'var(--F1)',fontSize:13,fontWeight:700,textTransform:'uppercase',letterSpacing:1,color:'var(--T3)',marginBottom:13}}>Color</div>
+              <div className="colors-row" style={{marginBottom:24}}>
+                {prod.colors.map((c,i)=>(
+                  <div key={i} className="cswatch" onClick={()=>set('color',c.n)}>
+                    <div className="cs-c" style={{background:c.h}} title={c.n}/>
+                    <div className="cs-l" style={{color:d.color===c.n?'var(--R)':'var(--T4)'}}>{c.n}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="tgl-row">
+                <div className="tgl-info">
+                  <strong>¿Con motorización WiFi?</strong>
+                  <span>Control desde el celular, Alexa o Google Home</span>
+                </div>
+                <label className="tgl">
+                  <input type="checkbox" checked={d.motor} onChange={e=>set('motor',e.target.checked)}/>
+                  <span className="tgl-s"/>
+                </label>
+              </div>
+            </div>
+            {/* S3 */}
+            <div className={`q-sc ${step===3?'active':''}`}>
+              <div className="q-title">Tus datos de contacto</div>
+              <div className="q-sub">Para enviarte el presupuesto y coordinar la visita de medición sin cargo.</div>
+              <div className="frow">
+                <div><label className="fl">Nombre *</label><input className="fi" value={d.nombre} onChange={e=>set('nombre',e.target.value)} placeholder="Juan García" required/></div>
+                <div><label className="fl">Teléfono *</label><input className="fi" value={d.tel} onChange={e=>set('tel',e.target.value)} placeholder="11 XXXX-XXXX" required/></div>
+              </div>
+              <div className="frow">
+                <div><label className="fl">Email *</label><input className="fi" type="email" value={d.email} onChange={e=>set('email',e.target.value)} placeholder="juan@email.com" required/></div>
+                <div><label className="fl">Zona / Barrio</label><input className="fi" value={d.zona} onChange={e=>set('zona',e.target.value)} placeholder="Villa del Parque, CABA"/></div>
+              </div>
+              <label className="fl">Observaciones</label>
+              <textarea className="fi" value={d.obs} onChange={e=>set('obs',e.target.value)} placeholder="Tipo de pared, acceso, altura desde el piso, detalles importantes..."/>
+            </div>
+            {/* S4 RESUMEN */}
+            <div className={`q-sc ${step===4?'active':''}`}>
+              <div className="q-title">Resumen de tu consulta</div>
+              <div className="q-sub">Revisá todo antes de enviar. Podés volver atrás para modificar.</div>
+              <div className="res-card">
+                <div className="res-title">📋 {prod.short}</div>
+                {[
+                  ['Tipo de ambiente',d.tipo],['Medidas',`${d.ancho} × ${d.alto} cm`],
+                  ['Cantidad',`${d.qty} unidad/es`],['Superficie total',`${Math.round(d.ancho*d.alto/10000*d.qty*100)/100} m²`],
+                  ['Mecanismo',d.mec],['Color',d.color],['Motorización WiFi',d.motor?'Sí, incluida':'No'],
+                  ['Nombre',d.nombre],['Teléfono',d.tel],['Email',d.email],['Zona',d.zona||'—'],
+                ].map(([k,v])=>(
+                  <div className="res-row" key={k}>
+                    <span className="res-k">{k}</span>
+                    <span className="res-v">{v||'—'}</span>
+                  </div>
+                ))}
+                <div className="res-est">
+                  <div className="res-est-l">Tipo de solicitud</div>
+                  <div className="res-est-v">Cotización personalizada</div>
+                  <div className="res-est-n">Te enviamos el precio exacto en menos de 24hs hábiles</div>
+                </div>
+                <div className="res-btns">
+                  <a href={`https://wa.me/5491160054323?text=${buildMsg()}`} target="_blank"
+                    className="btn btn-wa" style={{flex:1,justifyContent:'center'}}>
+                    <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:18,height:18,fill:'#fff'}}/>
+                    Enviar por WhatsApp
+                  </a>
+                  <a href={`mailto:persianas202@gmail.com?subject=Presupuesto ${prod.name}&body=${d.nombre}%0A${d.tel}%0A${d.email}`}
+                    className="btn btn-outline" style={{flex:1,justifyContent:'center'}}>
+                    📧 Enviar por Email
+                  </a>
+                </div>
+              </div>
+            </div>
+            {/* NAV */}
+            <div className="q-nav">
+              <button className="btn btn-outline" style={{opacity:step===0?.3:1,pointerEvents:step===0?'none':'auto'}} onClick={()=>setStep(s=>Math.max(0,s-1))}>← Anterior</button>
+              <div className="q-prog"><div className="q-prog-fill" style={{width:`${prog}%`}}/></div>
+              {step<4&&(
+                <button className="btn btn-red" style={{opacity:canNext[step]?.()?.1:.35}} onClick={()=>{if(canNext[step]?.()) setStep(s=>s+1);}}>Siguiente →</button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+// ── PRODUCT PAGE ───────────────────────────────────────────
+function ProductPage({productId,onNav}){
+  const p=PRODS.find(x=>x.id===productId)||PRODS[0];
+  useReveal();
+  useEffect(()=>window.scrollTo({top:0,behavior:'smooth'}),[productId]);
+  const imgs=p.imgKeys.map((k,i)=>({url:IMGS[k],label:p.imgLabels[i]}));
+  return(
+    <div>
+      {/* BREADCRUMB */}
+      <div className="breadcrumb">
+        <button onClick={()=>onNav('home')}>Inicio</button>
+        <span className="bc-sep">›</span>
+        <button onClick={()=>onNav('home','productos')}>Productos</button>
+        <span className="bc-sep">›</span>
+        <span style={{color:'var(--R)'}}>{p.short}</span>
+      </div>
+
+      {/* HERO */}
+      <div className="ph">
+        <div className="ph-img">
+          <img src={IMGS[p.heroKey]} alt={p.name} loading="eager"/>
+        </div>
+        <div className="ph-content">
+          <div className="ph-tag">{p.tag}</div>
+          <h1 className="ph-h1">{p.name.split(' ').slice(0,3).join(' ')}<br/><span>{p.name.split(' ').slice(3).join(' ')}</span></h1>
+          <p className="ph-sub">{p.desc}</p>
+          <div className="ph-btns">
+            <a href={`https://wa.me/5491160054323?text=${encodeURIComponent('Hola! Quiero consultar por: '+p.name)}`} target="_blank" className="btn btn-wa">
+              <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:18,height:18,fill:'#fff'}}/>
+              Consultar por WhatsApp
+            </a>
+            <a href="#cotizador" className="btn btn-white">📋 Pedir presupuesto</a>
+          </div>
+        </div>
+      </div>
+
+      {/* DESCRIPCIÓN */}
+      <section className="sec" style={{background:'var(--W)'}}>
+        <div className="inner">
+          <div className="pd-grid">
+            <div className="sr sr-l">
+              <span className="sec-label">Descripción</span>
+              <p className="pd-lead">{p.lead}</p>
+              <p className="pd-body">{p.body}</p>
+              <div style={{fontFamily:'var(--F1)',fontSize:14,fontWeight:700,textTransform:'uppercase',letterSpacing:1,color:'var(--T3)',marginBottom:12}}>Aplicaciones recomendadas</div>
+              <div className="pd-apps">
+                {p.applications.map((a,i)=><div className="pd-app" key={i}>{a}</div>)}
+              </div>
+            </div>
+            <div className="sr sr-r d2">
+              <div className="ben-side-title">Ventajas clave</div>
+              <div className="bens">
+                {p.benefits.map((b,i)=>(
+                  <div className="ben-c" key={i}>
+                    <div className="ben-ico2">{b.ico}</div>
+                    <div><div className="ben-t">{b.t}</div><div className="ben-d">{b.d}</div></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GALERÍA */}
+      <section className="sec" style={{background:'var(--WG)'}}>
+        <div className="inner">
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:60,alignItems:'start'}}>
+            <div className="sr sr-l">
+              <span className="sec-label">Galería</span>
+              <h2 className="sec-h" style={{marginBottom:20}}>Imágenes del <span>producto</span></h2>
+              <p className="sec-p">Hacé clic en las miniaturas para explorar cada vista del producto instalado.</p>
+            </div>
+            <div className="sr sr-r d2">
+              <Carousel images={imgs}/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SPECS */}
+      <section className="sec" style={{background:'var(--W)'}}>
+        <div className="inner">
+          <div className="sr" style={{marginBottom:44}}>
+            <span className="sec-label">Especificaciones</span>
+            <h2 className="sec-h">Detalles <span>técnicos</span></h2>
+          </div>
+          <div className="specs-grid">
+            {p.specs.map((s,i)=>(
+              <div className="spec-card sr" key={i} style={{transitionDelay:`${i*.07}s`}}>
+                <div className="spec-ico">{s.ico}</div>
+                <div className="spec-t">{s.t}</div>
+                <div className="spec-v">{s.v}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{marginTop:48}} className="sr d2">
+            <div style={{fontFamily:'var(--F1)',fontSize:14,fontWeight:700,textTransform:'uppercase',letterSpacing:1,color:'var(--T3)',marginBottom:18}}>Colores disponibles</div>
+            <div className="colors-row">
+              {p.colors.map((c,i)=>(
+                <div className="cswatch" key={i}>
+                  <div className="cs-c" style={{background:c.h,width:54,height:54}} title={c.n}/>
+                  <div className="cs-l">{c.n}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* COTIZADOR */}
+      <Quoter prod={p}/>
+
+      {/* FAQ */}
+      <section className="sec" style={{background:'var(--W)'}}>
+        <div className="inner" style={{maxWidth:780}}>
+          <div className="sr" style={{textAlign:'center',marginBottom:44}}>
+            <span className="sec-label">FAQ</span>
+            <h2 className="sec-h">Preguntas <span>frecuentes</span></h2>
+          </div>
+          <div className="sr d2"><FAQ faqs={p.faqs}/></div>
+        </div>
+      </section>
+
+      {/* OTROS PRODUCTOS */}
+      <section className="sec prods-sec">
+        <div className="inner">
+          <div className="sr" style={{textAlign:'center',marginBottom:44}}>
+            <span className="sec-label">También te puede interesar</span>
+            <h2 className="sec-h">Otros <span>productos</span></h2>
+          </div>
+          <div className="prod-grid" style={{gridTemplateColumns:'repeat(3,1fr)'}}>
+            {PRODS.filter(x=>x.id!==productId).slice(0,3).map((prod,i)=>(
+              <ProdCard key={prod.id} prod={prod} onNav={onNav} delay={i}/>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ── HOME PAGE ──────────────────────────────────────────────
+function HomePage({onNav,imgs}){
+  useReveal();
+  const [formOk,setFormOk]=useState(false);
+  function sendForm(e){
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target));
+    const msg=encodeURIComponent(`Consulta web:\nNombre: ${d.name}\nTel: ${d.tel}\nEmail: ${d.email}\nMensaje: ${d.msg}`);
+    window.open(`https://wa.me/5491160054323?text=${msg}`,'_blank');
+    e.target.reset();setFormOk(true);
+    setTimeout(()=>setFormOk(false),5000);
+  }
+  return(
+    <div>
+      {/* HERO */}
+      <section className="hero">
+        <div className="hero-vid">
+          <video autoPlay muted loop playsInline style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',opacity:.85}}>
+            <source src={VID_HERO} type="video/mp4"/>
+          </video>
+          <div className="hero-vid-fallback" style={{backgroundImage:`url(${IMGS.img_2979})`}}/>
+        </div>
+        <div className="hero-grid-bg"/>
+        <div className="persiana-anim">{[...Array(22)].map((_,i)=><div key={i} className="p-lama"/>)}</div>
+        <div className="hero-content">
+          <div className="hero-pill"><div className="pill-dot"/>Fábrica &amp; Instalación · Malvinas Argentinas, GBA</div>
+          <h1 className="hero-h1">PERSIANAS<br/><span className="outline">DE ALUMINIO</span><br/><span className="red">PREMIUM</span><br/><span className="blue">SIN OBRAS</span></h1>
+          <p className="hero-sub">Tu satisfacción es nuestra prioridad ⭐ Fabricamos e instalamos persianas de aluminio, cortinas roller y automatizaciones WiFi a medida, con garantía total y servicio personalizado.</p>
+          <div className="hero-btns">
+            <a href="#" onClick={e=>{e.preventDefault();onNav('home','productos');}} className="btn btn-red">Ver productos →</a>
+            <a href="https://wa.me/5491160054323?text=Hola!%20Quiero%20un%20presupuesto" target="_blank" className="btn btn-wa">
+              <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:18,height:18,fill:'#fff'}}/>
+              WhatsApp
+            </a>
+            <a href="#" onClick={e=>{e.preventDefault();onNav('home','galeria');}} className="btn btn-ghost">Ver trabajos</a>
+          </div>
+          <div className="hero-stats">
+            {[['500+','Instalaciones'],['10+','Años'],['100%','Garantía'],['24hs','Respuesta']].map(([n,l])=>(
+              <div key={l}><div className="hs-n">{n}</div><div className="hs-l">{l}</div></div>
+            ))}
+          </div>
+        </div>
+        <div className="scroll-hint"><div className="scroll-line"/>scroll</div>
+      </section>
+
+      <Ticker/>
+
+      {/* NOSOTROS */}
+      <section className="sec" id="nosotros" style={{background:'var(--WG)'}}>
+        <div className="inner">
+          <div className="nos-grid">
+            <div className="sr sr-l">
+              <div className="nos-img-side">
+                <div className="nos-img-main">
+                  <img src={IMGS.img_ext_clean} alt="Instalación" loading="lazy"/>
+                  <div className="nos-img-overlay"/>
+                </div>
+                <div className="nos-stat-card">
+                  <div className="nos-stat-num">500+</div>
+                  <div className="nos-stat-lbl">Instalaciones</div>
+                </div>
+                <div className="nos-stat-card2">
+                  <div className="nos-sc2-n">10+</div>
+                  <div className="nos-sc2-l">Años</div>
+                </div>
+              </div>
+            </div>
+            <div className="sr sr-r d2">
+              <span className="sec-label">Quiénes somos</span>
+              <h2 className="sec-h" style={{marginBottom:20}}>Expertos en cada <span>detalle</span></h2>
+              <p className="nos-lead">
+                Persianas 202, tu satisfacción es nuestra prioridad ⭐🏡✨<br/><br/>
+                Somos una empresa con años de experiencia en el rubro, comprometida con ofrecerte soluciones de calidad, funcionales y estéticas para tu hogar o negocio. Hemos construido una sólida reputación basada en la excelencia, el buen servicio y la confianza de nuestros clientes.
+              </p>
+              <div className="nos-feats">
+                {[
+                  {ico:'🏆',cls:'fi-r',t:'Materiales de primera calidad',d:'Aluminio inyectado, perfiles reforzados y herrajes de alta gama seleccionados para máxima durabilidad.'},
+                  {ico:'✅',cls:'fi-b',t:'Instalación prolija y garantizada',d:'Desde la medición hasta el acabado, todo sin obras, sin polvo y con resultado profesional.'},
+                  {ico:'⚡',cls:'fi-g',t:'Respuesta en 24 horas',d:'Presupuesto sin cargo en 24hs. Te asesoramos sin compromiso sobre qué sistema se adapta mejor.'},
+                  {ico:'🌟',cls:'fi-y',t:'Fabricación a medida propia',d:'Fabricamos en nuestro taller cada producto según tus medidas exactas. Sin intermediarios.'},
+                ].map((f,i)=>(
+                  <div className="nfeat" key={i}>
+                    <div className={`nfeat-ico ${f.cls}`}>{f.ico}</div>
+                    <div><div className="nfeat-t">{f.t}</div><div className="nfeat-d">{f.d}</div></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS */}
+      <section className="sec prods-sec" id="productos">
+        <div className="inner">
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',flexWrap:'wrap',gap:20,marginBottom:52}}>
+            <div className="sr"><span className="sec-label">Catálogo</span><h2 className="sec-h">Nuestros <span>productos</span></h2></div>
+            <a href="https://wa.me/5491160054323?text=Quiero%20ver%20el%20catálogo%20completo" target="_blank" className="btn btn-outline sr d2">Ver catálogo →</a>
+          </div>
+          <div className="prod-grid">
+            {PRODS.map((prod,i)=><ProdCard key={prod.id} prod={prod} onNav={onNav} delay={i%3}/>)}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY */}
+      <section className="why-sec">
+        <div className="inner">
+          <div style={{textAlign:'center',marginBottom:52}} className="sr">
+            <span className="sec-label" style={{color:'#f87171'}}>Por qué elegirnos</span>
+            <h2 className="sec-h" style={{color:'#fff',marginBottom:12}}>La diferencia <span>Persianas 202</span></h2>
+          </div>
+          <div className="why-grid">
+            {[
+              {ico:'🏭',t:'Fabricación propia',d:'Producimos en nuestro taller. Sin intermediarios, control total de calidad y tiempos cumplidos.'},
+              {ico:'📐',t:'Instalación sin obras',d:'Montaje sobre fachada existente. Sin demoliciones, sin reparaciones, en el mismo día.'},
+              {ico:'⚡',t:'Motor WiFi incluido',d:'Todos los sistemas son motorizables con app, Alexa y Google Home.'},
+              {ico:'🛡️',t:'Garantía total',d:'3 años sobre materiales y mano de obra. Cobertura completa ante cualquier defecto.'},
+            ].map((w,i)=>(
+              <div className="why-card sr" key={i} style={{transitionDelay:`${i*.1}s`}}>
+                <span className="why-ico">{w.ico}</span>
+                <div className="why-title">{w.t}</div>
+                <div className="why-desc">{w.d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GALERÍA */}
+      <section className="sec" id="galeria" style={{background:'var(--W)'}}>
+        <div className="inner">
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',flexWrap:'wrap',gap:20,marginBottom:48}}>
+            <div className="sr">
+              <span className="sec-label">Trabajos realizados</span>
+              <h2 className="sec-h">Galería de <span>instalaciones</span></h2>
+            </div>
+            <a href="https://www.instagram.com/persianas_202" target="_blank" className="btn btn-outline sr d2" style={{display:'flex',alignItems:'center',gap:8}}>
+              <span dangerouslySetInnerHTML={{__html:IG_SVG}} style={{width:16,height:16}}/>
+              Ver Instagram
+            </a>
+          </div>
+          <div className="gal-grid">
+            {[
+              {key:'img_ext01',label:'Cajón Mini Exterior',cls:'tall'},
+              {key:'img_barrio',label:'Aluminio Tipo Barrio',cls:''},
+              {key:'img_2819',label:'Aluminio Inyectado',cls:''},
+              {key:'img_2979',label:'Instalación Exterior',cls:'wide'},
+              {key:'img_comedor',label:'Roller Sunscreen Comedor',cls:''},
+              {key:'img_living_hero',label:'Roller Sunscreen Living',cls:'tall'},
+              {key:'img_oficina',label:'Blackout Comercial',cls:''},
+              {key:'img_9891',label:'Instalación Residencial',cls:''},
+            ].map((item,i)=>(
+              <div key={i} className={`g-item ${item.cls} sr`} style={{transitionDelay:`${(i%4)*.08}s`}}>
+                <img className="g-img" src={IMGS[item.key]} alt={item.label} loading="lazy"/>
+                <div className="g-overlay">
+                  <div className="g-label">Proyecto</div>
+                  <div className="g-title">{item.label}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Ticker reverse/>
+
+
+      {/* ── VIDEO SECTION ── */}
+      <section style={{background:'var(--T)',padding:'80px 0'}} id="videos">
+        <div className="inner">
+          <div style={{textAlign:'center',marginBottom:52}} className="sr">
+            <span className="sec-label" style={{color:'#f87171'}}>— Nuestros trabajos</span>
+            <h2 className="sec-h" style={{color:'#fff',marginBottom:12}}>Mirá cómo <span style={{color:'#ef4444'}}>trabajamos</span></h2>
+            <p style={{fontSize:15,color:'rgba(255,255,255,.55)',maxWidth:480,margin:'0 auto'}}>Videos reales de nuestras instalaciones. Calidad, prolijidad y resultado profesional garantizado.</p>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(2,1fr)',gap:24}} className="sr d2">
+            {/* Video 1 */}
+            <div style={{borderRadius:16,overflow:'hidden',position:'relative',background:'#000',boxShadow:'0 20px 60px rgba(0,0,0,.5)'}}>
+              <video controls playsInline style={{width:'100%',display:'block',maxHeight:380,objectFit:'cover'}}>
+                <source src={VID_SEC1} type="video/mp4"/>
+              </video>
+              <div style={{position:'absolute',top:14,left:14,background:'var(--R)',color:'#fff',fontFamily:'var(--F1)',fontSize:10,fontWeight:700,letterSpacing:2,textTransform:'uppercase',padding:'5px 13px',borderRadius:99}}>Instalación exterior</div>
+            </div>
+            {/* Video 2 */}
+            <div style={{borderRadius:16,overflow:'hidden',position:'relative',background:'#000',boxShadow:'0 20px 60px rgba(0,0,0,.5)'}}>
+              <video controls playsInline style={{width:'100%',display:'block',maxHeight:380,objectFit:'cover'}}>
+                <source src={VID_SEC2} type="video/mp4"/>
+              </video>
+              <div style={{position:'absolute',top:14,left:14,background:'var(--B)',color:'#fff',fontFamily:'var(--F1)',fontSize:10,fontWeight:700,letterSpacing:2,textTransform:'uppercase',padding:'5px 13px',borderRadius:99}}>Proceso de instalación</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACTO */}
+      <section className="sec" id="contacto" style={{background:'var(--WG)'}}>
+        <div className="inner">
+          <div className="ct-grid">
+            <div className="sr">
+              <div className="ct-form-card">
+                <div className="ct-form-header">
+                  <h3>Pedí tu presupuesto</h3>
+                  <p>Completá el formulario y te respondemos en menos de 24hs hábiles.</p>
+                </div>
+                <div className="ct-form-body">
+                  <form onSubmit={sendForm}>
+                    <div className="frow">
+                      <div><label className="fl">Nombre</label><input className="fi" name="name" placeholder="Juan García" required/></div>
+                      <div><label className="fl">Teléfono</label><input className="fi" name="tel" placeholder="11 XXXX-XXXX"/></div>
+                    </div>
+                    <label className="fl">Email</label><input className="fi" name="email" type="email" placeholder="juan@email.com" required/>
+                    <label className="fl">¿Qué necesitás?</label>
+                    <textarea className="fi" name="msg" placeholder="Contanos sobre tu proyecto: qué producto, medidas aproximadas, zona..."/>
+                    <button type="submit" className="btn btn-red" style={{width:'100%',justifyContent:'center',marginTop:4}}>
+                      <span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:16,height:16,fill:'#fff'}}/>
+                      Enviar consulta
+                    </button>
+                  </form>
+                  <div className="fok" style={{display:formOk?'block':'none'}}>✅ ¡Consulta enviada! Te contactamos pronto.</div>
+                </div>
+              </div>
+            </div>
+            <div className="sr sr-r d2" style={{paddingTop:8}}>
+              <div className="ct-info">
+                <h2 className="ct-info-title">¿Preferís <span>hablar directo?</span></h2>
+                <p className="ct-info-sub">Respondemos rápido y te asesoramos sin compromiso para que tomes la mejor decisión.</p>
+                <div className="ct-btns">
+                  <a href="https://wa.me/5491160054323?text=Hola!%20Quiero%20consultar" target="_blank" className="ctbtn wa">
+                    <div className="ctico ci-wa"><span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:22,height:22,fill:'#16a34a'}}/></div>
+                    <div><strong>WhatsApp</strong><span>+54 11 6005-4323 — Respuesta inmediata</span></div>
+                  </a>
+                  <a href="mailto:persianas202@gmail.com" className="ctbtn ml">
+                    <div className="ctico ci-ml">📧</div>
+                    <div><strong>Email</strong><span>persianas202@gmail.com</span></div>
+                  </a>
+                  <a href="https://www.instagram.com/persianas_202" target="_blank" className="ctbtn ig">
+                    <div className="ctico ci-ig"><span dangerouslySetInnerHTML={{__html:IG_SVG}} style={{width:20,height:20,fill:'#a855f7'}}/></div>
+                    <div><strong>Instagram</strong><span>@persianas_202 — Ver trabajos</span></div>
+                  </a>
+                </div>
+                <div className="hor-card" style={{marginBottom:16}}>
+                  <div className="hor-t">Horarios de atención</div>
+                  <div className="hor-r"><span className="hor-d">Lunes a Viernes</span><span className="hor-h">9:00 – 13:00 y 14:00 – 17:00hs</span></div>
+                  <div className="hor-r"><span className="hor-d">WhatsApp</span><span className="hor-h g">Siempre disponible</span></div>
+                </div>
+                <div className="hor-card">
+                  <div className="hor-t">📍 Dirección</div>
+                  <div style={{fontSize:14,color:'var(--T2)',lineHeight:1.6}}>
+                    Av. Gral. Juan Gregorio Lemos 2251,<br/>Malvinas Argentinas,<br/>Provincia de Buenos Aires, Argentina
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* MAPA */}
+          <div style={{marginTop:48}} className="sr d2">
+            <div className="map-wrap">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3291.3!2d-58.7086!3d-34.5035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAvenida+General+Juan+Gregorio+Lemos+2251%2C+Malvinas+Argentinas!5e0!3m2!1ses!2sar!4v1"
+                allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+                title="Mapa Persianas 202"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ── FOOTER ────────────────────────────────────────────────
+function Footer({onNav}){
+  return(
+    <footer>
+      <div className="inner">
+        <div className="ft-grid">
+          <div className="ft-brand">
+            <div className="nav-logo" style={{display:'inline-flex'}}>
+              <img src={LOGO_IMG} alt="Persianas 202" style={{height:44,width:'auto',objectFit:'contain',filter:'brightness(0) invert(1)'}}/>
+              <div style={{marginLeft:4}}><div className="nav-logo-name" style={{color:'#fff'}}>Persianas 202</div><div className="nav-logo-sub">Tu satisfacción, nuestra prioridad</div></div>
+            </div>
+            <p>Fábrica e instalación de persianas de aluminio, cortinas roller y sistemas de automatización. Malvinas Argentinas, GBA.</p>
+            <div className="ft-soc">
+              <a className="fsb" href="https://www.instagram.com/persianas_202" target="_blank" title="Instagram"><span dangerouslySetInnerHTML={{__html:IG_SVG}} style={{width:16,height:16,fill:'#fff'}}/></a>
+              <a className="fsb" href="https://wa.me/5491160054323" target="_blank" title="WhatsApp"><span dangerouslySetInnerHTML={{__html:WA_SVG}} style={{width:16,height:16,fill:'#fff'}}/></a>
+              <a className="fsb" href="tel:+541160054323" title="Teléfono">📞</a>
+            </div>
+          </div>
+          <div className="ft-col">
+            <h4>Productos</h4>
+            <ul>{PRODS.map(p=><li key={p.id}><button onClick={()=>onNav('product',p.id)}>{p.short}</button></li>)}</ul>
+          </div>
+          <div className="ft-col">
+            <h4>Servicios</h4>
+            <ul>{['Instalación sin obras','Automatizaciones','Motores tubulares','Reparaciones','Asesoramiento','Presupuestos sin cargo'].map(s=><li key={s}><a href="#">{s}</a></li>)}</ul>
+          </div>
+          <div className="ft-col">
+            <h4>Contacto</h4>
+            <ul>
+              <li><a href="tel:+541160054323">📞 +54 11 6005-4323</a></li>
+              <li><a href="https://wa.me/5491160054323" target="_blank">💬 WhatsApp</a></li>
+              <li><a href="mailto:persianas202@gmail.com">📧 Email</a></li>
+              <li><a href="https://www.instagram.com/persianas_202" target="_blank">📷 Instagram</a></li>
+              <li><a href="#">📍 Malvinas Argentinas, GBA</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="ft-bottom">
+          <p className="ft-copy">®© 2025 Persianas 202. Todos los derechos reservados.</p>
+          <p className="ft-legal">*Imágenes ilustrativas. Productos sujetos a variaciones de stock y producción.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ── ROOT ──────────────────────────────────────────────────
+function App(){
+  const [page,setPage]=useState({view:'home',param:null});
+  const onNav=useCallback((view,param=null)=>{
+    setPage({view,param});
+    if(view==='home'&&param){
+      requestAnimationFrame(()=>{
+        setTimeout(()=>{
+          const el=document.getElementById(param);
+          if(el) el.scrollIntoView({behavior:'smooth'});
+        },80);
+      });
+    } else {
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  },[]);
+  return(
+    <>
+      <style>{CSS}</style>
+      <Topbar/>
+      <Navbar onNav={onNav} cur={page.view}/>
+      {page.view==='home'
+        ?<HomePage onNav={onNav}/>
+        :<ProductPage productId={page.param} onNav={onNav}/>
+      }
+      <Footer onNav={onNav}/>
+      <FloatingWA/>
+    </>
+  );
+}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(App));
+</script>
+</body>
+</html>
